@@ -104,11 +104,14 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     private fun FirebaseUser.toLunaUser(): LunaUser {
+        // Linking an anonymous account to Google leaves the top-level name and photo empty;
+        // they are only on the Google provider entry.
+        val google = providerData.firstOrNull { it.providerId == GoogleAuthProvider.PROVIDER_ID }
         return LunaUser(
             uid = uid,
             email = email,
-            displayName = displayName,
-            photoUrl = photoUrl?.toString()
+            displayName = displayName?.takeIf { it.isNotBlank() } ?: google?.displayName,
+            photoUrl = (photoUrl ?: google?.photoUrl)?.toString()
         )
     }
 }
