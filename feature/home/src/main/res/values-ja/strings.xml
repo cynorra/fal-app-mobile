@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horoscope_aries">思い切った一歩を恐れないで。宇宙はあなたの味方です。</string>
+    <string name="horoscope_taurus">忍耐が報われます。実り多い一日になりそうです。</string>
+    <string name="horoscope_gemini">伝える力が冴えています。大切な会話が待っています。</string>
+    <string name="horoscope_cancer">心を深く通わせる時。大切な人と過ごしましょう。</string>
+    <string name="horoscope_leo">舞台はあなたのもの。創造力が輝きます。</string>
+    <string name="horoscope_virgo">細部に目を向けて。完璧を求める心があなたの強みです。</string>
+    <string name="horoscope_libra">バランスを大切に。人間関係に調和が訪れます。</string>
+    <string name="horoscope_scorpio">変化が始まります。古いパターンを手放しましょう。</string>
+    <string name="horoscope_sagittarius">冒険が呼んでいます。新しい体験に心を開いて。</string>
+    <string name="horoscope_capricorn">規律をもって取り組みましょう。目標は近づいています。</string>
+    <string name="horoscope_aquarius">斬新なアイデアが浮かびます。一歩踏み出しましょう。</string>
+    <string name="horoscope_pisces">直感が冴えています。内なる声に耳を傾けて。</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horoscope_aries">لا تخف من اتخاذ خطوات جريئة. الكون يدعمك.</string>
+    <string name="horoscope_taurus">سيُكافأ صبرك. يوم وافر بانتظارك.</string>
+    <string name="horoscope_gemini">تواصلك قوي. محادثة مهمة بانتظارك.</string>
+    <string name="horoscope_cancer">حان وقت العمق العاطفي. اقضِ وقتًا مع من تحب.</string>
+    <string name="horoscope_leo">المسرح لك. إبداعك يتألق.</string>
+    <string name="horoscope_virgo">انتبه للتفاصيل. سعيك إلى الإتقان مصدر قوتك.</string>
+    <string name="horoscope_libra">ابحث عن التوازن. انسجام في العلاقات.</string>
+    <string name="horoscope_scorpio">يبدأ التحوّل. اكسر الأنماط القديمة.</string>
+    <string name="horoscope_sagittarius">المغامرة تناديك. انفتح على تجارب جديدة.</string>
+    <string name="horoscope_capricorn">اعمل بانضباط. أنت تقترب من أهدافك.</string>
+    <string name="horoscope_aquarius">تظهر أفكار مبتكرة. تقدّم إلى الأمام.</string>
+    <string name="horoscope_pisces">حدسك حاد. أصغِ إلى صوتك الداخلي.</string>
+</resources>

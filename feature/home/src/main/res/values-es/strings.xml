@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horoscope_aries">No temas dar pasos audaces. El universo te apoya.</string>
+    <string name="horoscope_taurus">Tu paciencia tendrá recompensa. Se acerca un día próspero.</string>
+    <string name="horoscope_gemini">Tu comunicación es fuerte. Te espera una conversación importante.</string>
+    <string name="horoscope_cancer">Es momento de profundidad emocional. Pasa tiempo con tus seres queridos.</string>
+    <string name="horoscope_leo">El escenario es tuyo. Tu creatividad brilla.</string>
+    <string name="horoscope_virgo">Presta atención a los detalles. El perfeccionismo es tu fortaleza.</string>
+    <string name="horoscope_libra">Busca el equilibrio. Armonía en las relaciones.</string>
+    <string name="horoscope_scorpio">Comienza la transformación. Rompe viejos patrones.</string>
+    <string name="horoscope_sagittarius">La aventura te llama. Ábrete a nuevas experiencias.</string>
+    <string name="horoscope_capricorn">Trabaja con disciplina. Te acercas a tus metas.</string>
+    <string name="horoscope_aquarius">Surgen ideas innovadoras. Da un paso al frente.</string>
+    <string name="horoscope_pisces">Tu intuición está afinada. Escucha tu voz interior.</string>
+</resources>
