@@ -30,4 +30,8 @@
     <string name="ui_social_post_hidden">Publicación oculta.</string>
     <string name="ui_social_user_blocked">Ya no verás publicaciones de este usuario.</string>
     <string name="ui_social_ok">Aceptar</string>
+    <string name="ui_social_terms_title">Normas de la comunidad</string>
+    <string name="ui_social_terms_body">Las publicaciones son públicas. No se permite acoso, odio, contenido sexual o violento, spam ni información personal. Las publicaciones que incumplan las normas se eliminan y las cuentas pueden bloquearse.</string>
+    <string name="ui_social_terms_read">Leer las Condiciones de uso</string>
+    <string name="ui_social_terms_accept">Aceptar y compartir</string>
 </resources>

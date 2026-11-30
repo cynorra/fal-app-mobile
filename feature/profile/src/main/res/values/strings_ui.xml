@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">This resets your reading history, daily streak, zodiac preferences, and hidden posts on this device without deleting your account.</string>
     <string name="ui_profile_clear_data_confirm">Clear</string>
     <string name="ui_profile_data_cleared">Local data cleared.</string>
+    <string name="ui_profile_ad_privacy">Ad privacy options</string>
 </resources>

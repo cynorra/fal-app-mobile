@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">Isso redefine seu histórico, sequência diária, preferências de signo e postagens ocultas neste dispositivo sem excluir sua conta.</string>
     <string name="ui_profile_clear_data_confirm">Limpar</string>
     <string name="ui_profile_data_cleared">Dados locais limpos.</string>
+    <string name="ui_profile_ad_privacy">Opções de privacidade de anúncios</string>
 </resources>

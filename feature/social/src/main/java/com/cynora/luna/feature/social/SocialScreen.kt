@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,6 +54,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cynora.luna.core.data.repository.IntentionPost
 import com.cynora.luna.core.ui.theme.LunaColors
+
+private const val TERMS_URL = "https://cynorra.github.io/luna/terms.html"
 
 // Pair of (label resource, English reason code sent to moderation).
 private val ReportReasons = listOf(
@@ -72,6 +75,43 @@ fun SocialScreen(
     var intentionText by remember { mutableStateOf("") }
     var reportTarget by remember { mutableStateOf<IntentionPost?>(null) }
     val currentUserId = viewModel.getCurrentUserIdSync()
+    var showTerms by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
+
+    if (showTerms) {
+        AlertDialog(
+            onDismissRequest = { showTerms = false },
+            title = { Text(stringResource(R.string.ui_social_terms_title)) },
+            text = {
+                Column {
+                    Text(
+                        stringResource(R.string.ui_social_terms_body),
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 14.sp
+                    )
+                    TextButton(onClick = { runCatching { uriHandler.openUri(TERMS_URL) } }) {
+                        Text(stringResource(R.string.ui_social_terms_read), color = LunaColors.Gold)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showTerms = false
+                        viewModel.onIntent(SocialIntent.AcceptTermsAndPost(intentionText))
+                        intentionText = ""
+                    }
+                ) {
+                    Text(stringResource(R.string.ui_social_terms_accept), color = LunaColors.Gold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTerms = false }) {
+                    Text(stringResource(R.string.ui_social_cancel), color = Color.White)
+                }
+            }
+        )
+    }
 
     reportTarget?.let { target ->
         AlertDialog(
@@ -185,8 +225,12 @@ fun SocialScreen(
                     Button(
                         onClick = {
                             if (intentionText.isNotBlank()) {
-                                viewModel.onIntent(SocialIntent.PostIntention(intentionText))
-                                intentionText = ""
+                                if (state.termsAccepted) {
+                                    viewModel.onIntent(SocialIntent.PostIntention(intentionText))
+                                    intentionText = ""
+                                } else {
+                                    showTerms = true
+                                }
                             }
                         },
                         enabled = intentionText.isNotBlank(),

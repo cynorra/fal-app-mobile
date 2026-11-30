@@ -86,6 +86,7 @@ import androidx.credentials.exceptions.GetCredentialException
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.cynora.luna.core.ui.ads.AdManager
 import com.cynora.luna.core.ui.theme.LunaColors
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberPermissionState
@@ -599,6 +600,15 @@ fun ProfileScreen(
                         }
                     }
                 )
+
+                val adActivity = context.findActivity()
+                if (adActivity != null && AdManager.isPrivacyOptionsRequired(context)) {
+                    SettingsClickItem(
+                        icon = Icons.Default.Settings,
+                        title = stringResource(R.string.ui_profile_ad_privacy),
+                        onClick = { AdManager.showPrivacyOptions(adActivity) }
+                    )
+                }
 
                 SettingsClickItem(
                     icon = Icons.Default.Delete,

@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">سيؤدي هذا إلى إعادة تعيين سجل القراءات والسلسلة اليومية وتفضيلات البرج والمنشورات المخفية على هذا الجهاز دون حذف حسابك.</string>
     <string name="ui_profile_clear_data_confirm">مسح</string>
     <string name="ui_profile_data_cleared">تم مسح البيانات المحلية.</string>
+    <string name="ui_profile_ad_privacy">خيارات خصوصية الإعلانات</string>
 </resources>

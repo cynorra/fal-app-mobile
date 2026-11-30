@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">アカウントを削除せずに、この端末の履歴・連続記録・星座設定・非表示投稿をリセットします。</string>
     <string name="ui_profile_clear_data_confirm">消去</string>
     <string name="ui_profile_data_cleared">ローカルデータを消去しました。</string>
+    <string name="ui_profile_ad_privacy">広告のプライバシー設定</string>
 </resources>

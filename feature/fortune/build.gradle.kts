@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.cynora.luna.feature.fortune"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 24

@@ -49,6 +49,15 @@ class UserPreferencesDataStore @Inject constructor(
         val INVITE_JOINED_KEY = intPreferencesKey("invite_joined")
         val INVITE_CLAIM_DONE_KEY = booleanPreferencesKey("invite_claim_done")
         val INVITE_PERK_KEY = booleanPreferencesKey("invite_perk")
+        val COMMUNITY_TERMS_KEY = booleanPreferencesKey("community_terms_accepted")
+    }
+
+    // --- Community terms: must be accepted before the first post ---
+    fun isCommunityTermsAccepted(): Flow<Boolean> =
+        dataStore.data.map { prefs -> prefs[COMMUNITY_TERMS_KEY] ?: false }
+
+    suspend fun acceptCommunityTerms() {
+        dataStore.edit { prefs -> prefs[COMMUNITY_TERMS_KEY] = true }
     }
 
     // --- Community safety: blocked authors and hidden posts (local only) ---

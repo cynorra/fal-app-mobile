@@ -1,5 +1,6 @@
 package com.cynora.luna.core.ui.ads
 
+import android.app.Activity
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +28,21 @@ object AdManager {
         }
     }
     
+    /** True when UMP requires an in-app way to change the ad consent choice (EEA, UK, ...). */
+    fun isPrivacyOptionsRequired(context: Context): Boolean = try {
+        UserMessagingPlatform.getConsentInformation(context).privacyOptionsRequirementStatus ==
+            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+    } catch (e: Exception) {
+        Timber.e(e, "Privacy options status check failed")
+        false
+    }
+
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) { error ->
+            if (error != null) Timber.w("Privacy options form failed: ${error.message}")
+        }
+    }
+
     fun canShowPersonalizedAds(context: Context): Boolean {
         return try {
             UserMessagingPlatform.getConsentInformation(context).canRequestAds()

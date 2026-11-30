@@ -3,6 +3,8 @@ package com.cynora.luna.core.ui.ads
 import android.app.Activity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -40,6 +42,9 @@ class RewardedAdManager(
     }
 
     fun loadAd() {
+        // No ad request before the user's consent state allows it (UMP)
+        if (!AdManager.canShowPersonalizedAds(activity)) return
+        if (rewardedAd != null || _adState.value is AdState.Loading) return
         if (loadRetryCount >= maxLoadRetries) {
             _adState.value = AdState.Error("Ad not available, try later")
             return
@@ -123,10 +128,14 @@ fun rememberRewardedAdManager(): RewardedAdManager {
     
     val lifecycleOwner = LocalLifecycleOwner.current
     val manager = remember { RewardedAdManager(activity) }
+    // Consent can be resolved after this screen is composed: load as soon as it is
+    val adsAllowed = rememberAdsAllowed()
+    LaunchedEffect(manager, adsAllowed) {
+        if (adsAllowed) manager.loadAd()
+    }
     
     DisposableEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.addObserver(manager)
-        manager.loadAd()
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(manager)
             manager.cleanup()

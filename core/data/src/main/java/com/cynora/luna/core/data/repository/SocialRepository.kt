@@ -152,6 +152,10 @@ class SocialRepository @Inject constructor(
 
     // --- Community safety (user generated content) ---
 
+    fun observeTermsAccepted(): Flow<Boolean> = dataStore.isCommunityTermsAccepted()
+
+    suspend fun acceptTerms() = dataStore.acceptCommunityTerms()
+
     fun observeBlockedUserIds(): Flow<Set<String>> = dataStore.getBlockedUserIds()
 
     fun observeHiddenPostIds(): Flow<Set<String>> = dataStore.getHiddenPostIds()

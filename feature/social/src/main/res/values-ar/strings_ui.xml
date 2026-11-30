@@ -30,4 +30,8 @@
     <string name="ui_social_post_hidden">تم إخفاء المنشور.</string>
     <string name="ui_social_user_blocked">لن ترى بعد الآن منشورات هذا المستخدم.</string>
     <string name="ui_social_ok">حسناً</string>
+    <string name="ui_social_terms_title">قواعد المجتمع</string>
+    <string name="ui_social_terms_body">المنشورات علنية. يُمنع التحرش والكراهية والمحتوى الجنسي أو العنيف والرسائل المزعجة والمعلومات الشخصية. تُحذف المنشورات المخالفة وقد تُحظر الحسابات.</string>
+    <string name="ui_social_terms_read">قراءة شروط الاستخدام</string>
+    <string name="ui_social_terms_accept">موافقة ومشاركة</string>
 </resources>

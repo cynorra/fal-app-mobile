@@ -30,4 +30,8 @@
     <string name="ui_social_post_hidden">投稿を非表示にしました。</string>
     <string name="ui_social_user_blocked">このユーザーの投稿は表示されなくなります。</string>
     <string name="ui_social_ok">OK</string>
+    <string name="ui_social_terms_title">コミュニティのルール</string>
+    <string name="ui_social_terms_body">投稿は公開されます。嫌がらせ、ヘイト、性的・暴力的な内容、スパム、個人情報の投稿は禁止です。違反した投稿は削除され、アカウントがブロックされる場合があります。</string>
+    <string name="ui_social_terms_read">利用規約を読む</string>
+    <string name="ui_social_terms_accept">同意して共有</string>
 </resources>

@@ -30,4 +30,8 @@
     <string name="ui_social_post_hidden">Publication masquée.</string>
     <string name="ui_social_user_blocked">Vous ne verrez plus les publications de cet utilisateur.</string>
     <string name="ui_social_ok">OK</string>
+    <string name="ui_social_terms_title">Règles de la communauté</string>
+    <string name="ui_social_terms_body">Les publications sont publiques. Le harcèlement, la haine, les contenus sexuels ou violents, le spam et les informations personnelles sont interdits. Les publications non conformes sont supprimées et les comptes peuvent être bloqués.</string>
+    <string name="ui_social_terms_read">Lire les conditions d\'utilisation</string>
+    <string name="ui_social_terms_accept">Accepter et partager</string>
 </resources>

@@ -30,4 +30,8 @@
     <string name="ui_social_post_hidden">Post hidden.</string>
     <string name="ui_social_user_blocked">You will no longer see posts from this user.</string>
     <string name="ui_social_ok">OK</string>
+    <string name="ui_social_terms_title">Community rules</string>
+    <string name="ui_social_terms_body">Posts are public. No harassment, hate, sexual or violent content, spam or personal information. Posts that break the rules are removed and accounts may be blocked.</string>
+    <string name="ui_social_terms_read">Read the Terms of Use</string>
+    <string name="ui_social_terms_accept">Accept and share</string>
 </resources>

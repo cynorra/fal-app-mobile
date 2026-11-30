@@ -30,4 +30,8 @@
     <string name="ui_social_post_hidden">Gönderi gizlendi.</string>
     <string name="ui_social_user_blocked">Artık bu kullanıcının gönderilerini görmeyeceksin.</string>
     <string name="ui_social_ok">Tamam</string>
+    <string name="ui_social_terms_title">Topluluk kuralları</string>
+    <string name="ui_social_terms_body">Paylaşımlar herkese açıktır. Taciz, nefret, cinsel veya şiddet içeriği, spam ve kişisel bilgi paylaşımı yasaktır. Kurallara uymayan paylaşımlar kaldırılır, hesaplar engellenebilir.</string>
+    <string name="ui_social_terms_read">Kullanım Şartlarını oku</string>
+    <string name="ui_social_terms_accept">Kabul et ve paylaş</string>
 </resources>

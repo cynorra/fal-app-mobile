@@ -2,7 +2,7 @@ name: Luna CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, 'fix/**' ]
   pull_request:
     branches: [ main ]
 
@@ -26,12 +26,21 @@ jobs:
         run: chmod +x gradlew
       
       - name: Setup google-services.json
+        env:
+          GSERVICES_DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GSERVICES_DUMMY: '{"project_info":{"project_number":"123456789012","project_id":"luna-app","storage_bucket":"luna-app.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567890","android_client_info":{"package_name":"com.cynora.luna"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}},{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567891","android_client_info":{"package_name":"com.cynora.luna.debug"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}}],"configuration_version":"1"}'
         run: |
-          if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
-            echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 -d > app/google-services.json
-          else
-            echo '{"project_info":{"project_number":"123456789012","project_id":"luna-app","storage_bucket":"luna-app.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567890","android_client_info":{"package_name":"com.cynora.luna"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}},{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567891","android_client_info":{"package_name":"com.cynora.luna.debug"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}}],"configuration_version":"1"}' > app/google-services.json
-          fi
+          python3 - <<'PY'
+          import os, base64, json
+          data = os.environ.get('GSERVICES_DATA', '').strip() or os.environ['GSERVICES_DUMMY']
+          try:
+              decoded = base64.b64decode(data, validate=True).decode('utf-8')
+              json.loads(decoded)
+              data = decoded
+          except Exception:
+              pass  # the secret holds plain JSON
+          open('app/google-services.json', 'w').write(data)
+          PY
       
       - name: Run Lint
         run: ./gradlew lintDebug
@@ -63,12 +72,24 @@ jobs:
           cache: gradle
       
       - name: Setup google-services.json
+        env:
+          GSERVICES_DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GSERVICES_DUMMY: '{"project_info":{"project_number":"123456789012","project_id":"luna-app","storage_bucket":"luna-app.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567890","android_client_info":{"package_name":"com.cynora.luna"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}},{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567891","android_client_info":{"package_name":"com.cynora.luna.debug"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}}],"configuration_version":"1"}'
         run: |
-          if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
-            echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 -d > app/google-services.json
-          else
-            echo '{"project_info":{"project_number":"123456789012","project_id":"luna-app","storage_bucket":"luna-app.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567890","android_client_info":{"package_name":"com.cynora.luna"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}},{"client_info":{"mobilesdk_app_id":"1:123456789012:android:abcdef1234567891","android_client_info":{"package_name":"com.cynora.luna.debug"}},"oauth_client":[],"api_key":[{"current_key":"dummy_key_for_ci"}],"services":{"analytics_service":{"status":1}}}],"configuration_version":"1"}' > app/google-services.json
-          fi
+          python3 - <<'PY'
+          import os, base64, json
+          data = os.environ.get('GSERVICES_DATA', '').strip() or os.environ['GSERVICES_DUMMY']
+          try:
+              decoded = base64.b64decode(data, validate=True).decode('utf-8')
+              json.loads(decoded)
+              data = decoded
+          except Exception:
+              pass  # the secret holds plain JSON
+          open('app/google-services.json', 'w').write(data)
+          PY
+      
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
       
       - name: Build Debug APK
         run: ./gradlew assembleDebug

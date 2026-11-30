@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">Cela réinitialise votre historique, votre série, vos préférences de signe et les publications masquées sur cet appareil sans supprimer votre compte.</string>
     <string name="ui_profile_clear_data_confirm">Effacer</string>
     <string name="ui_profile_data_cleared">Données locales effacées.</string>
+    <string name="ui_profile_ad_privacy">Options de confidentialité des annonces</string>
 </resources>

@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">Esto restablece tu historial, racha diaria, preferencias de signo y publicaciones ocultas en este dispositivo sin eliminar tu cuenta.</string>
     <string name="ui_profile_clear_data_confirm">Borrar</string>
     <string name="ui_profile_data_cleared">Datos locales borrados.</string>
+    <string name="ui_profile_ad_privacy">Opciones de privacidad de anuncios</string>
 </resources>

@@ -25,7 +25,8 @@ data class SocialState(
     val posts: List<IntentionPost> = emptyList(),
     val isLoading: Boolean = true,
     val error: String? = null,
-    val notice: String? = null
+    val notice: String? = null,
+    val termsAccepted: Boolean = false
 )
 
 sealed interface SocialIntent {
@@ -35,6 +36,7 @@ sealed interface SocialIntent {
     data class HidePost(val post: IntentionPost) : SocialIntent
     data class BlockAuthor(val post: IntentionPost) : SocialIntent
     data object DismissNotice : SocialIntent
+    data class AcceptTermsAndPost(val text: String) : SocialIntent
 }
 
 @HiltViewModel
@@ -47,6 +49,11 @@ class SocialViewModel @Inject constructor(
     val state: StateFlow<SocialState> = _state.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            repository.observeTermsAccepted().collect { accepted ->
+                _state.update { it.copy(termsAccepted = accepted) }
+            }
+        }
         // Make sure we have a signed-in (anonymous) user before listening, then observe the feed.
         viewModelScope.launch {
             repository.ensureUserId()
@@ -83,6 +90,10 @@ class SocialViewModel @Inject constructor(
             is SocialIntent.HidePost -> hidePost(intent.post)
             is SocialIntent.BlockAuthor -> blockAuthor(intent.post)
             is SocialIntent.DismissNotice -> _state.update { it.copy(notice = null) }
+            is SocialIntent.AcceptTermsAndPost -> {
+                viewModelScope.launch { repository.acceptTerms() }
+                postIntention(intent.text)
+            }
         }
     }
 

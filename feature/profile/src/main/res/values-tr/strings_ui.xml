@@ -57,4 +57,5 @@
     <string name="ui_profile_clear_data_body">Bu işlem hesabını silmeden bu cihazdaki fal geçmişini, günlük serini, burç tercihlerini ve gizlenen gönderileri sıfırlar.</string>
     <string name="ui_profile_clear_data_confirm">Temizle</string>
     <string name="ui_profile_data_cleared">Yerel veriler temizlendi.</string>
+    <string name="ui_profile_ad_privacy">Reklam gizlilik seçenekleri</string>
 </resources>
