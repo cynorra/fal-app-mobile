@@ -21,6 +21,7 @@ data class OnboardingState(
 
 sealed interface OnboardingIntent {
     data class SelectZodiac(val zodiac: ZodiacSign) : OnboardingIntent
+    data class SetNotificationsEnabled(val enabled: Boolean) : OnboardingIntent
     data object CompleteOnboarding : OnboardingIntent
 }
 
@@ -38,6 +39,11 @@ class OnboardingViewModel @Inject constructor(
                 _state.update { it.copy(selectedZodiac = intent.zodiac) }
                 viewModelScope.launch {
                     dataStore.saveUserZodiac(intent.zodiac.name)
+                }
+            }
+            is OnboardingIntent.SetNotificationsEnabled -> {
+                viewModelScope.launch {
+                    dataStore.setNotificationsEnabled(intent.enabled)
                 }
             }
             is OnboardingIntent.CompleteOnboarding -> {

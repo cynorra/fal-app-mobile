@@ -51,4 +51,10 @@
     <string name="ui_profile_client_id_missing">Google-Client-ID nicht gefunden. Bitte stelle sicher, dass google-services.json konfiguriert ist.</string>
     <string name="ui_profile_unexpected_cred">Unerwartetes Anmeldedatenformat empfangen.</string>
     <string name="ui_profile_signin_error">Anmeldefehler</string>
+    <string name="ui_profile_perm_denied">Benachrichtigungsberechtigung wurde abgelehnt. Du kannst sie später in den Einstellungen aktivieren.</string>
+    <string name="ui_profile_clear_data">Lokale Daten löschen</string>
+    <string name="ui_profile_clear_data_title">Lokale Daten löschen?</string>
+    <string name="ui_profile_clear_data_body">Dies setzt deinen Verlauf, deine Serie, Sternzeichen-Einstellungen und ausgeblendete Beiträge auf diesem Gerät zurück, ohne dein Konto zu löschen.</string>
+    <string name="ui_profile_clear_data_confirm">Löschen</string>
+    <string name="ui_profile_data_cleared">Lokale Daten gelöscht.</string>
 </resources>

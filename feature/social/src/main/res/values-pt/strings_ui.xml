@@ -29,4 +29,5 @@
     <string name="ui_social_report_failed">A publicação está oculta para você. Não foi possível enviar a denúncia, tente novamente mais tarde.</string>
     <string name="ui_social_post_hidden">Publicação oculta.</string>
     <string name="ui_social_user_blocked">Você não verá mais publicações deste usuário.</string>
+    <string name="ui_social_ok">OK</string>
 </resources>

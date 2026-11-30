@@ -135,7 +135,7 @@ fun SocialScreen(
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = { viewModel.onIntent(SocialIntent.DismissNotice) }) {
-                        Text("OK", color = LunaColors.Gold)
+                        Text(stringResource(R.string.ui_social_ok), color = LunaColors.Gold)
                     }
                 }
             }

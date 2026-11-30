@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -124,12 +126,14 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                     Text(
                         text = stringResource(R.string.ui_home_welcome, state.userName),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.White,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
 
                     Spacer(modifier = Modifier.height(6.dp))
@@ -145,7 +149,9 @@ fun HomeScreen(
                             text = state.bigThree,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = LunaColors.Gold
+                            color = LunaColors.Gold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -353,19 +359,26 @@ private fun PlanetaryHourCard(planetaryHour: PlanetaryHourInfo) {
                 Text(planetaryHour.planet.symbol, fontSize = 22.sp)
             }
             Spacer(modifier = Modifier.width(14.dp))
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(
                         text = stringResource(R.string.ui_home_planet_hour, planetaryHour.planet.displayName),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.White,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = planetaryHour.timeFormatted,
                         fontSize = 12.sp,
-                        color = LunaColors.Gold
+                        color = LunaColors.Gold,
+                        maxLines = 1
                     )
                 }
                 Spacer(modifier = Modifier.height(2.dp))
@@ -426,19 +439,19 @@ private fun HoroscopeTabsCard(
                 Tab(
                     selected = state.selectedHoroscopeDay == 0,
                     onClick = { onSelectTab(0) },
-                    text = { Text(stringResource(R.string.ui_home_yesterday), fontSize = 12.sp) }
+                    text = { Text(stringResource(R.string.ui_home_yesterday), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
                 Tab(
                     selected = state.selectedHoroscopeDay == 1,
                     onClick = { onSelectTab(1) },
-                    text = { Text(stringResource(R.string.ui_home_today), fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                    text = { Text(stringResource(R.string.ui_home_today), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
                 Tab(
                     selected = state.selectedHoroscopeDay == 2,
                     onClick = { onSelectTab(2) },
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.ui_home_tomorrow), fontSize = 12.sp)
+                            Text(stringResource(R.string.ui_home_tomorrow), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             if (!state.isTomorrowUnlocked) {
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Icon(Icons.Default.Lock, contentDescription = stringResource(R.string.ui_home_locked), modifier = Modifier.size(11.dp), tint = LunaColors.Gold)
@@ -481,23 +494,23 @@ private fun DailyLuckyStrip(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.ui_home_lucky_number), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f))
-                Text("$luckyNumber", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = LunaColors.Gold)
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.ui_home_lucky_number), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("$luckyNumber", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = LunaColors.Gold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Box(modifier = Modifier.width(1.dp).height(24.dp).background(Color.White.copy(alpha = 0.1f)))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.ui_home_lucky_color), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f))
-                Text(luckyColor, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Column(modifier = Modifier.weight(1f).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.ui_home_lucky_color), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(luckyColor, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Box(modifier = Modifier.width(1.dp).height(24.dp).background(Color.White.copy(alpha = 0.1f)))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.ui_home_compatible_sign), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f))
-                Text(compatibleSign, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = LunaColors.MysticPurple)
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.ui_home_compatible_sign), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(compatibleSign, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = LunaColors.MysticPurple, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -578,8 +591,8 @@ private fun QuickActionCard(
 ) {
     Card(
         modifier = modifier
-            .height(76.dp)
-            .border(0.5.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+            .defaultMinSize(minHeight = 76.dp)
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = LunaColors.GlassFill),
@@ -587,26 +600,29 @@ private fun QuickActionCard(
     ) {
         Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 14.dp),
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 76.dp)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = icon,
-                fontSize = 24.sp,
+            Box(
                 modifier = Modifier
-                    .size(42.dp)
+                    .size(40.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.05f))
-                    .padding(8.dp),
-                textAlign = TextAlign.Center
-            )
+                    .background(Color.White.copy(alpha = 0.05f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = icon, fontSize = 22.sp)
+            }
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = title,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White
+                color = Color.White,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
             )
         }
     }

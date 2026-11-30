@@ -11,6 +11,7 @@ import androidx.work.WorkerParameters
 import com.cynora.luna.MainActivity
 import com.cynora.luna.R
 import com.cynora.luna.core.database.datastore.UserPreferencesDataStore
+import com.cynora.luna.core.utils.PermissionManager
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
@@ -30,6 +31,10 @@ class DailyFortuneWorker @AssistedInject constructor(
 
     override suspend fun doWork(): Result {
         return try {
+            if (!PermissionManager.hasNotificationPermission(context)) {
+                Timber.d("Daily notification skipped: POST_NOTIFICATIONS not granted")
+                return Result.success()
+            }
             if (!dataStore.areNotificationsEnabled().first()) {
                 Timber.d("Daily notification disabled by user preference")
                 return Result.success()

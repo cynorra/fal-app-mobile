@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -84,12 +86,20 @@ fun OnboardingScreen(
     var currentPage by rememberSaveable { mutableStateOf(0) }
 
     val notificationPermission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        rememberPermissionState(Manifest.permission.POST_NOTIFICATIONS)
+        rememberPermissionState(Manifest.permission.POST_NOTIFICATIONS) { granted ->
+            viewModel.onIntent(OnboardingIntent.SetNotificationsEnabled(granted))
+            if (currentPage == 2) {
+                currentPage = 3
+            }
+        }
     } else null
 
     // The animated LunaBackdrop is drawn by the navigation host behind this screen.
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding(),
         contentAlignment = Alignment.TopCenter
     ) {
         // Content is capped in width so buttons and cards do not stretch across tablets,
@@ -117,10 +127,17 @@ fun OnboardingScreen(
                     )
                     2 -> PermissionPage(
                         onAllow = {
-                            notificationPermission?.launchPermissionRequest()
-                            currentPage = 3
+                            if (notificationPermission != null) {
+                                notificationPermission.launchPermissionRequest()
+                            } else {
+                                viewModel.onIntent(OnboardingIntent.SetNotificationsEnabled(true))
+                                currentPage = 3
+                            }
                         },
-                        onSkip = { currentPage = 3 }
+                        onSkip = {
+                            viewModel.onIntent(OnboardingIntent.SetNotificationsEnabled(false))
+                            currentPage = 3
+                        }
                     )
                     3 -> FinalPage(
                         onFinish = {

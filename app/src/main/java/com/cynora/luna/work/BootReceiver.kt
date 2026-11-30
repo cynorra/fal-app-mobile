@@ -11,6 +11,7 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             Timber.d("BootReceiver triggered with action: ${intent.action}")
             WorkScheduler.scheduleDailyFortune(context, 8, 30)
+            WorkScheduler.scheduleHourlyCosmic(context)
         }
     }
 }

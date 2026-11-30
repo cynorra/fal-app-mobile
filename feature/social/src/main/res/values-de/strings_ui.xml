@@ -29,4 +29,5 @@
     <string name="ui_social_report_failed">Der Beitrag ist für dich ausgeblendet. Die Meldung konnte nicht gesendet werden, bitte versuche es später erneut.</string>
     <string name="ui_social_post_hidden">Beitrag ausgeblendet.</string>
     <string name="ui_social_user_blocked">Du siehst keine Beiträge dieses Nutzers mehr.</string>
+    <string name="ui_social_ok">OK</string>
 </resources>

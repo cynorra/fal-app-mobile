@@ -29,4 +29,5 @@
     <string name="ui_social_report_failed">La publication est masquée pour vous. Impossible d\'envoyer le signalement, réessayez plus tard.</string>
     <string name="ui_social_post_hidden">Publication masquée.</string>
     <string name="ui_social_user_blocked">Vous ne verrez plus les publications de cet utilisateur.</string>
+    <string name="ui_social_ok">OK</string>
 </resources>

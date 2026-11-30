@@ -29,4 +29,5 @@
     <string name="ui_social_report_failed">Gönderi senin için gizlendi. Bildirim gönderilemedi, lütfen daha sonra tekrar dene.</string>
     <string name="ui_social_post_hidden">Gönderi gizlendi.</string>
     <string name="ui_social_user_blocked">Artık bu kullanıcının gönderilerini görmeyeceksin.</string>
+    <string name="ui_social_ok">Tamam</string>
 </resources>

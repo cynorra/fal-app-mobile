@@ -9,14 +9,18 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -43,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -51,6 +56,7 @@ import com.cynora.luna.core.data.model.ZodiacDetail
 import com.cynora.luna.core.data.model.ZodiacElement
 import com.cynora.luna.core.ui.theme.LunaColors
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ZodiacGuideScreen(
     onBack: () -> Unit,
@@ -61,7 +67,8 @@ fun ZodiacGuideScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(horizontal = 20.dp)
     ) {
         Spacer(modifier = Modifier.height(16.dp))
@@ -174,19 +181,19 @@ fun ZodiacGuideScreen(
                     // Quick Stats
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Column {
-                            Text(stringResource(R.string.ui_fortune_zg_ruler), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f))
-                            Text(detail.rulingPlanet, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.ui_fortune_zg_ruler), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(detail.rulingPlanet, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
-                        Column {
-                            Text(stringResource(R.string.ui_fortune_zg_modality), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f))
-                            Text(detail.modality.displayName, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.ui_fortune_zg_modality), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(detail.modality.displayName, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
-                        Column {
-                            Text(stringResource(R.string.ui_fortune_zg_tarot), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f))
-                            Text(detail.tarotCard, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = LunaColors.MysticPurple)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.ui_fortune_zg_tarot), fontSize = 11.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(detail.tarotCard, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = LunaColors.MysticPurple, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
 
@@ -213,7 +220,10 @@ fun ZodiacGuideScreen(
                     Text(detail.careerProfile, fontSize = 13.sp, lineHeight = 20.sp, color = Color.White.copy(alpha = 0.85f))
 
                     Text(stringResource(R.string.ui_fortune_zg_compatible), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         detail.compatibleSigns.forEach { comp ->
                             Box(
                                 modifier = Modifier

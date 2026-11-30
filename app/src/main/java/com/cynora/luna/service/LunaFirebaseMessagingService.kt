@@ -7,6 +7,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.cynora.luna.MainActivity
 import com.cynora.luna.R
+import com.cynora.luna.core.utils.PermissionManager
 import com.cynora.luna.work.DailyFortuneWorker
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -29,6 +30,11 @@ class LunaFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
+
+        if (!PermissionManager.hasNotificationPermission(this)) {
+            Timber.d("FCM notification skipped: POST_NOTIFICATIONS not granted")
+            return
+        }
 
         val title = message.notification?.title ?: message.data["title"]
         val body = message.notification?.body ?: message.data["body"]

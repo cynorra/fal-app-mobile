@@ -12,6 +12,7 @@ import com.cynora.luna.MainActivity
 import com.cynora.luna.R
 import com.cynora.luna.core.data.repository.HourlyCosmicRepository
 import com.cynora.luna.core.database.datastore.UserPreferencesDataStore
+import com.cynora.luna.core.utils.PermissionManager
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
@@ -28,6 +29,10 @@ class HourlyCosmicWorker @AssistedInject constructor(
 
     override suspend fun doWork(): Result {
         return try {
+            if (!PermissionManager.hasNotificationPermission(context)) {
+                Timber.d("Hourly notification skipped: POST_NOTIFICATIONS not granted")
+                return Result.success()
+            }
             val hourlyEnabled = preferencesDataStore.areHourlyNotificationsEnabled().first()
             if (!hourlyEnabled) {
                 Timber.d("Hourly notifications disabled by user preference")

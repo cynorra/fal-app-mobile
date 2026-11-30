@@ -15,13 +15,17 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -56,6 +60,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -81,7 +86,8 @@ fun TarotReadingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
@@ -260,6 +266,7 @@ fun TarotReadingScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TarotCard3DView(drawn: DrawnTarotCard) {
     var flipped by remember { mutableStateOf(false) }
@@ -364,9 +371,10 @@ private fun TarotCard3DView(drawn: DrawnTarotCard) {
             Spacer(modifier = Modifier.height(16.dp))
 
             // Keywords
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 drawn.activeKeywords.take(3).forEach { kw ->
                     Box(
@@ -375,7 +383,7 @@ private fun TarotCard3DView(drawn: DrawnTarotCard) {
                             .background(Color.White.copy(alpha = 0.06f))
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
-                        Text(text = kw, fontSize = 11.sp, color = Color.White.copy(alpha = 0.85f))
+                        Text(text = kw, fontSize = 11.sp, color = Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

@@ -51,4 +51,10 @@
     <string name="ui_profile_client_id_missing">ID client Google introuvable. Vérifiez que google-services.json est configuré.</string>
     <string name="ui_profile_unexpected_cred">Format d\'identifiants inattendu reçu.</string>
     <string name="ui_profile_signin_error">Erreur de connexion</string>
+    <string name="ui_profile_perm_denied">Autorisation de notification refusée. Vous pouvez l\'activer plus tard dans les paramètres.</string>
+    <string name="ui_profile_clear_data">Effacer les données locales</string>
+    <string name="ui_profile_clear_data_title">Effacer les données locales ?</string>
+    <string name="ui_profile_clear_data_body">Cela réinitialise votre historique, votre série, vos préférences de signe et les publications masquées sur cet appareil sans supprimer votre compte.</string>
+    <string name="ui_profile_clear_data_confirm">Effacer</string>
+    <string name="ui_profile_data_cleared">Données locales effacées.</string>
 </resources>

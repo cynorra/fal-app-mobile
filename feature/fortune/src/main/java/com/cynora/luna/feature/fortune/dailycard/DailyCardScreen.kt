@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -102,7 +104,9 @@ fun DailyCardScreen(
             if (!isFlipped) {
                 Card(
                     modifier = Modifier
-                        .size(280.dp)
+                        .fillMaxWidth(0.78f)
+                        .widthIn(max = 280.dp)
+                        .aspectRatio(1f)
                         .graphicsLayer { rotationY = rotation.coerceAtMost(90f); cameraDistance = 12f * density }
                         .clickable(enabled = !isAnimating) {
                             if (!isFlipped) {
@@ -144,7 +148,9 @@ fun DailyCardScreen(
                 state.card?.let { card ->
                     Card(
                         modifier = Modifier
-                            .size(280.dp)
+                            .fillMaxWidth(0.78f)
+                            .widthIn(max = 280.dp)
+                            .aspectRatio(1f)
                             .graphicsLayer { rotationY = -(180f - rotation).coerceAtLeast(0f).coerceAtMost(90f); cameraDistance = 12f * density }
                             .border(
                                 width = 2.dp,

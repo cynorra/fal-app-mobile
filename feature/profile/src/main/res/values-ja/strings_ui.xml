@@ -51,4 +51,10 @@
     <string name="ui_profile_client_id_missing">Google クライアントIDが見つかりません。google-services.json が設定されているか確認してください。</string>
     <string name="ui_profile_unexpected_cred">予期しない認証情報の形式を受信しました。</string>
     <string name="ui_profile_signin_error">ログインエラー</string>
+    <string name="ui_profile_perm_denied">通知の権限が拒否されました。後で設定から有効にできます。</string>
+    <string name="ui_profile_clear_data">ローカルデータを消去</string>
+    <string name="ui_profile_clear_data_title">ローカルデータを消去しますか？</string>
+    <string name="ui_profile_clear_data_body">アカウントを削除せずに、この端末の履歴・連続記録・星座設定・非表示投稿をリセットします。</string>
+    <string name="ui_profile_clear_data_confirm">消去</string>
+    <string name="ui_profile_data_cleared">ローカルデータを消去しました。</string>
 </resources>

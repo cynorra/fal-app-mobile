@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var dataStore: UserPreferencesDataStore
 
     private lateinit var consentInfo: ConsentInformation
+    private val isMobileAdsInitialized = java.util.concurrent.atomic.AtomicBoolean(false)
 
     private var pendingRoute by mutableStateOf<String?>(null)
 
@@ -66,7 +67,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun initAdsIfAllowed() {
         val info = UserMessagingPlatform.getConsentInformation(this)
-        if (info.canRequestAds()) {
+        if (info.canRequestAds() && isMobileAdsInitialized.compareAndSet(false, true)) {
             MobileAds.initialize(this) { status ->
                 Timber.d("AdMob initialized: $status")
             }
@@ -89,10 +90,13 @@ class MainActivity : AppCompatActivity() {
             {
                 if (info.isConsentFormAvailable) {
                     loadConsentForm()
+                } else {
+                    initAdsIfAllowed()
                 }
             },
             { error ->
                 Timber.e("Consent update failed: ${error.message}")
+                initAdsIfAllowed()
             }
         )
     }

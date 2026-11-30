@@ -51,4 +51,10 @@
     <string name="ui_profile_client_id_missing">Google Client ID not found. Please ensure google-services.json is configured.</string>
     <string name="ui_profile_unexpected_cred">Unexpected credential format received.</string>
     <string name="ui_profile_signin_error">Sign-in error</string>
+    <string name="ui_profile_perm_denied">Notification permission was denied. You can enable it later from settings.</string>
+    <string name="ui_profile_clear_data">Clear local data</string>
+    <string name="ui_profile_clear_data_title">Clear local data?</string>
+    <string name="ui_profile_clear_data_body">This resets your reading history, daily streak, zodiac preferences, and hidden posts on this device without deleting your account.</string>
+    <string name="ui_profile_clear_data_confirm">Clear</string>
+    <string name="ui_profile_data_cleared">Local data cleared.</string>
 </resources>

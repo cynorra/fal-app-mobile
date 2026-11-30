@@ -25,6 +25,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cynora.luna.core.ui.theme.LunaColors
@@ -51,17 +53,19 @@ fun LunaPrimaryButton(
 
     Box(
         modifier = modifier
+            .padding(vertical = 4.dp)
             .alpha(if (enabled) 1f else 0.4f)
             .drawBehind {
-                // soft golden glow: concentric strokes that fade outwards
-                for (i in 1..6) {
-                    val grow = i * 3.5f
+                // Soft golden glow contained tightly around the button so it never overlaps neighbours
+                val maxGlow = 4.dp.toPx()
+                for (i in 1..3) {
+                    val grow = maxGlow * (i / 3f)
                     drawRoundRect(
-                        color = LunaColors.Gold.copy(alpha = 0.075f * (7 - i) / 6f),
+                        color = LunaColors.Gold.copy(alpha = 0.08f * (4 - i) / 3f),
                         topLeft = Offset(-grow, -grow),
                         size = androidx.compose.ui.geometry.Size(size.width + grow * 2f, size.height + grow * 2f),
                         cornerRadius = CornerRadius(size.height / 2f + grow),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.5f)
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
                     )
                 }
             }
@@ -85,15 +89,18 @@ fun LunaPrimaryButton(
                 }
             }
             .clickable(enabled = enabled, onClick = onClick)
-            .defaultMinSize(minHeight = 56.dp)
-            .padding(horizontal = 28.dp),
+            .defaultMinSize(minHeight = 54.dp)
+            .padding(horizontal = 24.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            fontSize = 18.sp,
+            fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = Color.Black,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

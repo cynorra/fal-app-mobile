@@ -29,4 +29,5 @@
     <string name="ui_social_report_failed">The post is hidden for you. We could not send the report, please try again later.</string>
     <string name="ui_social_post_hidden">Post hidden.</string>
     <string name="ui_social_user_blocked">You will no longer see posts from this user.</string>
+    <string name="ui_social_ok">OK</string>
 </resources>

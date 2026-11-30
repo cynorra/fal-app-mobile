@@ -23,8 +23,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -55,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -88,7 +91,8 @@ fun YesNoOracleScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
@@ -149,7 +153,7 @@ fun YesNoOracleScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp),
+                .height(232.dp),
             contentAlignment = Alignment.Center
         ) {
             val scaleFactor = if (state.isConsulting) pulseScale * 1.1f else 1.0f
@@ -326,7 +330,7 @@ fun YesNoOracleScreen(
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Button(
                                 onClick = {
@@ -343,6 +347,7 @@ fun YesNoOracleScreen(
                                         fortuneType = context.getString(R.string.ui_fortune_or_type)
                                     )
                                 },
+                                modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = Color.White.copy(alpha = 0.1f),
                                     contentColor = Color.White
@@ -351,18 +356,19 @@ fun YesNoOracleScreen(
                             ) {
                                 Icon(Icons.Default.Share, contentDescription = stringResource(R.string.ui_fortune_share), modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(R.string.ui_fortune_share))
+                                Text(stringResource(R.string.ui_fortune_share), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
 
                             Button(
                                 onClick = { viewModel.reset() },
+                                modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = LunaColors.Gold.copy(alpha = 0.2f),
                                     contentColor = LunaColors.Gold
                                 ),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
-                                Text(stringResource(R.string.ui_fortune_or_new))
+                                Text(stringResource(R.string.ui_fortune_or_new), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }

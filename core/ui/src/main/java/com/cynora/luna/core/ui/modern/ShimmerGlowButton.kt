@@ -13,11 +13,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -83,7 +84,9 @@ fun ShimmerGlowButton(
     Box(
         modifier = modifier
             .scale(scale)
-            .height(height)
+            .defaultMinSize(minHeight = height)
+            .clip(RoundedCornerShape(cornerRadius))
+            .background(containerColor)
             .drawBehind {
                 if (enabled) {
                     drawRoundRect(
@@ -99,8 +102,6 @@ fun ShimmerGlowButton(
                     )
                 }
             }
-            .clip(RoundedCornerShape(cornerRadius))
-            .background(containerColor)
             .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(cornerRadius))
             .clickable(
                 interactionSource = interactionSource,
@@ -114,7 +115,7 @@ fun ShimmerGlowButton(
         if (enabled) {
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .matchParentSize()
                     .drawBehind {
                         val canvasW = size.width
                         val canvasH = size.height
@@ -140,7 +141,8 @@ fun ShimmerGlowButton(
 
         // Content
         Row(
-            modifier = Modifier.padding(horizontal = 20.dp),
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
             content = content
         )

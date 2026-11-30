@@ -51,4 +51,10 @@
     <string name="ui_profile_client_id_missing">لم يتم العثور على معرّف عميل Google. يرجى التأكد من إعداد google-services.json.</string>
     <string name="ui_profile_unexpected_cred">تم استلام تنسيق بيانات اعتماد غير متوقع.</string>
     <string name="ui_profile_signin_error">خطأ في تسجيل الدخول</string>
+    <string name="ui_profile_perm_denied">تم رفض إذن الإشعارات. يمكنك تفعيله لاحقاً من الإعدادات.</string>
+    <string name="ui_profile_clear_data">مسح البيانات المحلية</string>
+    <string name="ui_profile_clear_data_title">مسح البيانات المحلية؟</string>
+    <string name="ui_profile_clear_data_body">سيؤدي هذا إلى إعادة تعيين سجل القراءات والسلسلة اليومية وتفضيلات البرج والمنشورات المخفية على هذا الجهاز دون حذف حسابك.</string>
+    <string name="ui_profile_clear_data_confirm">مسح</string>
+    <string name="ui_profile_data_cleared">تم مسح البيانات المحلية.</string>
 </resources>

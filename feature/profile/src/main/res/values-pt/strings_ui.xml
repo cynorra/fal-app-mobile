@@ -51,4 +51,10 @@
     <string name="ui_profile_client_id_missing">ID de cliente do Google não encontrado. Verifique se o google-services.json está configurado.</string>
     <string name="ui_profile_unexpected_cred">Formato de credencial inesperado recebido.</string>
     <string name="ui_profile_signin_error">Erro de login</string>
+    <string name="ui_profile_perm_denied">Permissão de notificação negada. Você pode ativá-la depois nas configurações.</string>
+    <string name="ui_profile_clear_data">Limpar dados locais</string>
+    <string name="ui_profile_clear_data_title">Limpar dados locais?</string>
+    <string name="ui_profile_clear_data_body">Isso redefine seu histórico, sequência diária, preferências de signo e postagens ocultas neste dispositivo sem excluir sua conta.</string>
+    <string name="ui_profile_clear_data_confirm">Limpar</string>
+    <string name="ui_profile_data_cleared">Dados locais limpos.</string>
 </resources>

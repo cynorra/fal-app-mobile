@@ -29,4 +29,5 @@
     <string name="ui_social_report_failed">المنشور مخفي عنك. تعذّر إرسال البلاغ، يرجى المحاولة لاحقاً.</string>
     <string name="ui_social_post_hidden">تم إخفاء المنشور.</string>
     <string name="ui_social_user_blocked">لن ترى بعد الآن منشورات هذا المستخدم.</string>
+    <string name="ui_social_ok">حسناً</string>
 </resources>

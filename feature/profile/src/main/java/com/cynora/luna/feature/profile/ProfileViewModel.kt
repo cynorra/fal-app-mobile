@@ -47,7 +47,8 @@ data class ProfileState(
     val currentUser: LunaUser? = null,
     val isAuthLoading: Boolean = false,
     val authErrorMessage: String? = null,
-    val isDeletingAccount: Boolean = false
+    val isDeletingAccount: Boolean = false,
+    val isClearingData: Boolean = false
 )
 
 sealed interface ProfileIntent {
@@ -58,8 +59,10 @@ sealed interface ProfileIntent {
     data class ChangeZodiac(val zodiac: ZodiacSign) : ProfileIntent
     data class ChangeLanguage(val displayName: String, val code: String) : ProfileIntent
     data object DismissPermissionDialog : ProfileIntent
+    data object RefreshNotificationPermission : ProfileIntent
     data class SignInWithGoogleToken(val idToken: String) : ProfileIntent
     data object SignOut : ProfileIntent
+    data object ClearLocalData : ProfileIntent
     data object DeleteAccount : ProfileIntent
     data class SetAuthError(val error: String) : ProfileIntent
 }
@@ -97,6 +100,11 @@ class ProfileViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(ProfileState(language = currentLanguageDisplayName()))
     val state: StateFlow<ProfileState> = _state.asStateFlow()
+
+    private enum class NotificationTarget { DAILY, HOURLY }
+    private var pendingNotificationTarget: NotificationTarget = NotificationTarget.DAILY
+    private var dailyPrefEnabled: Boolean = false
+    private var hourlyPrefEnabled: Boolean = false
 
     // ✅ Buffer eklendi
     private val _effects = MutableSharedFlow<ProfileEffect>(
@@ -141,13 +149,15 @@ class ProfileViewModel @Inject constructor(
 
         viewModelScope.launch {
             dataStore.areNotificationsEnabled().collect { enabled ->
-                _state.update { it.copy(notificationsEnabled = enabled) }
+                dailyPrefEnabled = enabled
+                _state.update { it.copy(notificationsEnabled = enabled && hasNotificationPermission()) }
             }
         }
 
         viewModelScope.launch {
             dataStore.areHourlyNotificationsEnabled().collect { enabled ->
-                _state.update { it.copy(hourlyNotificationsEnabled = enabled) }
+                hourlyPrefEnabled = enabled
+                _state.update { it.copy(hourlyNotificationsEnabled = enabled && hasNotificationPermission()) }
             }
         }
 
@@ -183,22 +193,39 @@ class ProfileViewModel @Inject constructor(
                     if (hasNotificationPermission()) {
                         viewModelScope.launch {
                             dataStore.setNotificationsEnabled(true)
+                            dailyPrefEnabled = true
                             _state.update { it.copy(notificationsEnabled = true) }
                         }
                     } else {
+                        pendingNotificationTarget = NotificationTarget.DAILY
                         _state.update { it.copy(showPermissionDialog = true) }
                     }
                 } else {
                     viewModelScope.launch {
                         dataStore.setNotificationsEnabled(false)
+                        dailyPrefEnabled = false
                         _state.update { it.copy(notificationsEnabled = false) }
                     }
                 }
             }
             is ProfileIntent.ToggleHourlyNotifications -> {
-                viewModelScope.launch {
-                    dataStore.setHourlyNotificationsEnabled(intent.enabled)
-                    _state.update { it.copy(hourlyNotificationsEnabled = intent.enabled) }
+                if (intent.enabled) {
+                    if (hasNotificationPermission()) {
+                        viewModelScope.launch {
+                            dataStore.setHourlyNotificationsEnabled(true)
+                            hourlyPrefEnabled = true
+                            _state.update { it.copy(hourlyNotificationsEnabled = true) }
+                        }
+                    } else {
+                        pendingNotificationTarget = NotificationTarget.HOURLY
+                        _state.update { it.copy(showPermissionDialog = true) }
+                    }
+                } else {
+                    viewModelScope.launch {
+                        dataStore.setHourlyNotificationsEnabled(false)
+                        hourlyPrefEnabled = false
+                        _state.update { it.copy(hourlyNotificationsEnabled = false) }
+                    }
                 }
             }
             is ProfileIntent.ToggleQuietHours -> {
@@ -228,6 +255,15 @@ class ProfileViewModel @Inject constructor(
             is ProfileIntent.DismissPermissionDialog -> {
                 _state.update { it.copy(showPermissionDialog = false) }
             }
+            is ProfileIntent.RefreshNotificationPermission -> {
+                val granted = hasNotificationPermission()
+                _state.update {
+                    it.copy(
+                        notificationsEnabled = dailyPrefEnabled && granted,
+                        hourlyNotificationsEnabled = hourlyPrefEnabled && granted
+                    )
+                }
+            }
             is ProfileIntent.SignInWithGoogleToken -> {
                 viewModelScope.launch {
                     _state.update { it.copy(isAuthLoading = true, authErrorMessage = null) }
@@ -248,6 +284,26 @@ class ProfileViewModel @Inject constructor(
                 viewModelScope.launch {
                     authRepository.signOut()
                     _effects.tryEmit(ProfileEffect.ShowSnackbar(context.getString(R.string.ui_profile_signed_out)))
+                }
+            }
+            is ProfileIntent.ClearLocalData -> {
+                if (_state.value.isClearingData) return
+                viewModelScope.launch {
+                    _state.update { it.copy(isClearingData = true) }
+                    dataStore.clearLocalUserData()
+                    _state.update {
+                        it.copy(
+                            isClearingData = false,
+                            zodiacName = ZodiacSign.ARIES.displayName,
+                            zodiacSymbol = ZodiacSign.ARIES.symbol,
+                            fortuneCount = 0,
+                            streak = 0,
+                            rareCards = 0
+                        )
+                    }
+                    _effects.tryEmit(
+                        ProfileEffect.ShowSnackbar(context.getString(R.string.ui_profile_data_cleared))
+                    )
                 }
             }
             is ProfileIntent.DeleteAccount -> {
@@ -280,14 +336,30 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    fun onPermissionResult(granted: Boolean) {
+    fun onPermissionResult(granted: Boolean, permanentlyDenied: Boolean = false) {
         viewModelScope.launch {
             if (granted) {
-                dataStore.setNotificationsEnabled(true)
-                _state.update { it.copy(notificationsEnabled = true, showPermissionDialog = false) }
+                when (pendingNotificationTarget) {
+                    NotificationTarget.DAILY -> {
+                        dataStore.setNotificationsEnabled(true)
+                        dailyPrefEnabled = true
+                        _state.update { it.copy(notificationsEnabled = true, showPermissionDialog = false) }
+                    }
+                    NotificationTarget.HOURLY -> {
+                        dataStore.setHourlyNotificationsEnabled(true)
+                        hourlyPrefEnabled = true
+                        _state.update { it.copy(hourlyNotificationsEnabled = true, showPermissionDialog = false) }
+                    }
+                }
             } else {
                 _state.update { it.copy(showPermissionDialog = false) }
-                _effects.tryEmit(ProfileEffect.OpenSettings)
+                if (permanentlyDenied) {
+                    _effects.tryEmit(ProfileEffect.OpenSettings)
+                } else {
+                    _effects.tryEmit(
+                        ProfileEffect.ShowSnackbar(context.getString(R.string.ui_profile_perm_denied))
+                    )
+                }
             }
         }
     }

@@ -77,6 +77,23 @@ class UserPreferencesDataStore @Inject constructor(
         dataStore.edit { it.clear() }
     }
 
+    /** Clears local personal data, history, and stats without deleting the user's account. */
+    suspend fun clearLocalUserData() {
+        dataStore.edit { prefs ->
+            prefs.remove(SEEN_FORTUNE_IDS_KEY)
+            prefs.remove(USER_ZODIAC_KEY)
+            prefs.remove(USER_SUN_SIGN_KEY)
+            prefs.remove(USER_MOON_SIGN_KEY)
+            prefs.remove(USER_RISING_SIGN_KEY)
+            prefs.remove(USER_NAME_KEY)
+            prefs.remove(FORTUNE_COUNT_KEY)
+            prefs.remove(STREAK_COUNT_KEY)
+            prefs.remove(LAST_FORTUNE_DATE_KEY)
+            prefs.remove(BLOCKED_USER_IDS_KEY)
+            prefs.remove(HIDDEN_POST_IDS_KEY)
+        }
+    }
+
     // --- Seen List (JSON ile sıralama korunur) ---
     fun getSeenFortuneIds(): Flow<Set<String>> {
         return dataStore.data.map { prefs ->

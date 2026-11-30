@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -46,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -96,7 +99,9 @@ fun CmdkPalette(
         ) {
             Card(
                 modifier = Modifier
-                    .padding(top = 48.dp, start = 20.dp, end = 20.dp)
+                    .statusBarsPadding()
+                    .padding(top = 24.dp, start = 20.dp, end = 20.dp)
+                    .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .clickable(enabled = false) {}
                     .border(1.dp, LunaColors.Gold.copy(alpha = 0.35f), RoundedCornerShape(20.dp)),
@@ -171,14 +176,20 @@ fun CmdkPalette(
                                         text = action.title,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = Color.White
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
                                         text = action.subtitle,
                                         fontSize = 12.sp,
-                                        color = Color.White.copy(alpha = 0.5f)
+                                        color = Color.White.copy(alpha = 0.5f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
+
+                                Spacer(modifier = Modifier.width(8.dp))
 
                                 Box(
                                     modifier = Modifier
@@ -190,7 +201,9 @@ fun CmdkPalette(
                                         text = action.category,
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Medium,
-                                        color = LunaColors.Gold
+                                        color = LunaColors.Gold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
