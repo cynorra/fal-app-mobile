@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { A } from "./content-a.mjs";
 import { B } from "./content-b.mjs";
 import { C } from "./content-c.mjs";
+import { TITLES } from "./titles.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, "..", "..", "store-listing", "play_listing_all_locales.csv");
@@ -45,9 +46,11 @@ const report = { translated: 0, fallback: [] };
 
 for (const loc of LOCALES) {
   const key = MAP[loc] ?? "en";
-  const c = CONTENT[key];
+  let c = CONTENT[key];
   if (!c) { errors.push(`${loc}: missing content key ${key}`); continue; }
   if (!MAP[loc]) report.fallback.push(loc);
+  // Own title/short description, English full text
+  if (!MAP[loc] && TITLES[loc]) c = { ...c, title: TITLES[loc][0], short: TITLES[loc][1] };
   const f = full(c);
   if (cp(c.title) > 30) errors.push(`${loc}/${key}: title ${cp(c.title)} > 30`);
   if (cp(c.short) > 80) errors.push(`${loc}/${key}: short ${cp(c.short)} > 80`);
@@ -65,4 +68,4 @@ mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, rows.join("\r\n") + "\r\n", { encoding: "utf8" }); // no BOM
 console.log(`OK: ${LOCALES.length} locales -> ${OUT}`);
 console.log(`own translations: ${Object.keys(CONTENT).length} languages`);
-console.log(`English fallback (${report.fallback.length}): ${report.fallback.join(" ")}`);
+console.log(`English full description (${report.fallback.length}): ${report.fallback.join(" ")}`);
