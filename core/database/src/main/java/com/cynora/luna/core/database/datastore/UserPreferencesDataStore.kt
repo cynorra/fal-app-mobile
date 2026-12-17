@@ -224,11 +224,11 @@ class UserPreferencesDataStore @Inject constructor(
         }
     }
 
-    fun getBigThree(): Flow<Triple<String, String, String>> {
+    fun getBigThree(): Flow<Triple<String, String?, String?>> {
         return dataStore.data.map { prefs ->
-            val sun = prefs[USER_SUN_SIGN_KEY] ?: prefs[USER_ZODIAC_KEY] ?: "Leo"
-            val moon = prefs[USER_MOON_SIGN_KEY] ?: "Scorpio"
-            val rising = prefs[USER_RISING_SIGN_KEY] ?: "Libra"
+            val sun = prefs[USER_SUN_SIGN_KEY] ?: prefs[USER_ZODIAC_KEY] ?: "Aries"
+            val moon = prefs[USER_MOON_SIGN_KEY]
+            val rising = prefs[USER_RISING_SIGN_KEY]
             Triple(sun, moon, rising)
         }
     }

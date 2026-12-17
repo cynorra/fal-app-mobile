@@ -13,4 +13,5 @@
     <string name="ui_onb_ready_title">You\'re Ready!</string>
     <string name="ui_onb_ready_body">Discover the stars\' personalized messages for you</string>
     <string name="ui_onb_start">Start Exploring</string>
+    <string name="ui_onb_name_hint">Your name (optional)</string>
 </resources>

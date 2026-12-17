@@ -13,4 +13,5 @@
     <string name="ui_onb_ready_title">Hazırsın!</string>
     <string name="ui_onb_ready_body">Yıldızların senin için hazırladığı kişisel mesajları keşfet</string>
     <string name="ui_onb_start">Keşfetmeye Başla</string>
+    <string name="ui_onb_name_hint">Adın (isteğe bağlı)</string>
 </resources>

@@ -4,6 +4,7 @@ import com.cynora.luna.feature.fortune.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,19 +20,26 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -48,10 +57,15 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cynora.luna.core.data.repository.BirthChartData
-import com.cynora.luna.core.ui.theme.LunaColors
 import com.cynora.luna.core.ui.modern.LunaPrimaryButton
+import com.cynora.luna.core.ui.modern.NatalChartWheel
+import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -130,13 +144,68 @@ fun BirthChartScreen(
 private fun BirthInfoForm(
     onSubmit: (LocalDate, LocalTime?, String) -> Unit
 ) {
-    var year by remember { mutableStateOf("1990") }
-    var month by remember { mutableStateOf("1") }
-    var day by remember { mutableStateOf("1") }
-    var hour by remember { mutableStateOf("") }
-    var minute by remember { mutableStateOf("") }
+    var selectedDate by remember { mutableStateOf(LocalDate(1996, 6, 15)) }
+    var selectedTime by remember { mutableStateOf<LocalTime?>(null) }
     var place by remember { mutableStateOf("") }
-    
+    var showDatePicker by remember { mutableStateOf(false) }
+    var showTimePicker by remember { mutableStateOf(false) }
+
+    if (showDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply {
+                set(selectedDate.year, selectedDate.monthNumber - 1, selectedDate.dayOfMonth, 12, 0, 0)
+            }.timeInMillis
+        )
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let { millis ->
+                        val dt = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.UTC)
+                        selectedDate = dt.date
+                    }
+                    showDatePicker = false
+                }) {
+                    Text(stringResource(R.string.ui_fortune_bc_reveal), color = LunaColors.Gold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text(stringResource(R.string.ui_fortune_close), color = Color.White.copy(alpha = 0.6f))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+
+    if (showTimePicker) {
+        val timePickerState = rememberTimePickerState(
+            initialHour = selectedTime?.hour ?: 12,
+            initialMinute = selectedTime?.minute ?: 0,
+            is24Hour = true
+        )
+        AlertDialog(
+            onDismissRequest = { showTimePicker = false },
+            containerColor = LunaColors.SurfaceDark,
+            title = { Text(stringResource(R.string.ui_fortune_bc_time), color = LunaColors.Gold) },
+            text = { TimePicker(state = timePickerState) },
+            confirmButton = {
+                TextButton(onClick = {
+                    selectedTime = LocalTime(timePickerState.hour, timePickerState.minute)
+                    showTimePicker = false
+                }) {
+                    Text(stringResource(R.string.ui_fortune_bc_reveal), color = LunaColors.Gold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTimePicker = false }) {
+                    Text(stringResource(R.string.ui_fortune_close), color = Color.White.copy(alpha = 0.6f))
+                }
+            }
+        )
+    }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = LunaColors.GlassFill),
@@ -149,111 +218,101 @@ private fun BirthInfoForm(
         ) {
             Text(
                 stringResource(R.string.ui_fortune_bc_heading),
+                fontFamily = LunaEditorialFont,
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = LunaColors.Gold
+                fontWeight = FontWeight.SemiBold,
+                color = LunaColors.Gold,
+                textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 stringResource(R.string.ui_fortune_bc_subtitle),
                 fontSize = 14.sp,
-                color = Color.White.copy(alpha = 0.7f),
+                color = Color.White.copy(alpha = 0.72f),
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(24.dp))
-            
-            Text(stringResource(R.string.ui_fortune_bc_date), color = LunaColors.Gold, fontSize = 14.sp)
+
+            // Modern interactive Date selector tile
+            Text(stringResource(R.string.ui_fortune_bc_date), color = LunaColors.Gold, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = day, onValueChange = { day = it },
-                    label = { Text(stringResource(R.string.ui_fortune_bc_day)) },
-                    modifier = Modifier.weight(1f),
-                    colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent
-                    )
-                )
-                OutlinedTextField(
-                    value = month, onValueChange = { month = it },
-                    label = { Text(stringResource(R.string.ui_fortune_bc_month)) },
-                    modifier = Modifier.weight(1f),
-                    colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent
-                    )
-                )
-                OutlinedTextField(
-                    value = year, onValueChange = { year = it },
-                    label = { Text(stringResource(R.string.ui_fortune_bc_year)) },
-                    modifier = Modifier.weight(1f),
-                    colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent
-                    )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color.White.copy(alpha = 0.06f))
+                    .border(1.dp, LunaColors.Gold.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+                    .clickable { showDatePicker = true }
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = String.format(
+                        java.util.Locale.US,
+                        "%02d / %02d / %04d",
+                        selectedDate.dayOfMonth,
+                        selectedDate.monthNumber,
+                        selectedDate.year
+                    ),
+                    fontFamily = LunaEditorialFont,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
-            Text(stringResource(R.string.ui_fortune_bc_time), color = LunaColors.Gold, fontSize = 14.sp)
+
+            // Modern interactive Time selector tile
+            Text(stringResource(R.string.ui_fortune_bc_time), color = LunaColors.Gold, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = hour, onValueChange = { hour = it },
-                    label = { Text(stringResource(R.string.ui_fortune_bc_hour)) },
-                    modifier = Modifier.weight(1f),
-                    colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent
-                    )
-                )
-                OutlinedTextField(
-                    value = minute, onValueChange = { minute = it },
-                    label = { Text(stringResource(R.string.ui_fortune_bc_minute)) },
-                    modifier = Modifier.weight(1f),
-                    colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent
-                    )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color.White.copy(alpha = 0.06f))
+                    .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(16.dp))
+                    .clickable { showTimePicker = true }
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = selectedTime?.let {
+                        String.format(java.util.Locale.US, "%02d:%02d", it.hour, it.minute)
+                    } ?: "--:--",
+                    fontFamily = LunaEditorialFont,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (selectedTime != null) Color.White else Color.White.copy(alpha = 0.45f)
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
-            Text(stringResource(R.string.ui_fortune_bc_place), color = LunaColors.Gold, fontSize = 14.sp)
+            Text(stringResource(R.string.ui_fortune_bc_place), color = LunaColors.Gold, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            
+
             OutlinedTextField(
-                value = place, onValueChange = { place = it },
+                value = place,
+                onValueChange = { place = it },
+                singleLine = true,
                 label = { Text(stringResource(R.string.ui_fortune_bc_city)) },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
                 colors = TextFieldDefaults.colors(
-                    focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                    focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    focusedContainerColor = Color.White.copy(alpha = 0.05f),
+                    unfocusedContainerColor = Color.White.copy(alpha = 0.05f)
                 )
             )
-            
+
             Spacer(modifier = Modifier.height(24.dp))
-            
-            Button(
-                onClick = {
-                    try {
-                        val birthDate = LocalDate(year.toInt(), month.toInt(), day.toInt())
-                        val birthTime = if (hour.isNotBlank() && minute.isNotBlank()) {
-                            LocalTime(hour.toInt(), minute.toInt())
-                        } else null
-                        onSubmit(birthDate, birthTime, place)
-                    } catch (e: Exception) {
-                        // Invalid date - kullanıcıya gösterilebilir
-                    }
-                },
-                modifier = Modifier.fillMaxWidth().height(56.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = LunaColors.Gold),
-                shape = RoundedCornerShape(28.dp)
-            ) {
-                Text(stringResource(R.string.ui_fortune_bc_reveal), color = Color.Black, fontWeight = FontWeight.Bold)
-            }
+
+            LunaPrimaryButton(
+                text = stringResource(R.string.ui_fortune_bc_reveal),
+                onClick = { onSubmit(selectedDate, selectedTime, place) },
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
@@ -275,7 +334,20 @@ private fun BirthChartResult(birthChart: BirthChartData) {
             modifier = Modifier.padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(stringResource(R.string.ui_fortune_bc_big3), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = LunaColors.Gold)
+            Text(
+                stringResource(R.string.ui_fortune_bc_big3),
+                fontFamily = LunaEditorialFont,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = LunaColors.Gold
+            )
+            Spacer(modifier = Modifier.height(18.dp))
+            NatalChartWheel(
+                sunSignIndex = birthChart.sunSign.ordinal,
+                moonSignIndex = birthChart.moonSign.ordinal,
+                risingSignIndex = birthChart.risingSign.ordinal,
+                size = 220.dp
+            )
             Spacer(modifier = Modifier.height(20.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 BigThreeItem(stringResource(R.string.ui_fortune_bc_sun), birthChart.sunSign.symbol + " " + birthChart.sunSign.displayName)

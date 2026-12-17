@@ -4,6 +4,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,11 +57,15 @@ import com.cynora.luna.core.ui.effects.adaptiveParticleCount
 import com.cynora.luna.core.ui.effects.adaptiveStarCount
 import com.cynora.luna.core.ui.effects.shouldEnableNebula
 import com.cynora.luna.core.ui.effects.shouldEnableShootingStars
+import com.cynora.luna.core.ui.modern.CelestialMoonPhase
 import com.cynora.luna.core.ui.modern.CmdkAction
 import com.cynora.luna.core.ui.modern.CmdkPalette
+import com.cynora.luna.core.ui.modern.MysticIcon
+import com.cynora.luna.core.ui.modern.MysticIconType
 import com.cynora.luna.core.ui.modern.NumberFlow
 import com.cynora.luna.core.ui.modern.borderBeam
 import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 import com.cynora.luna.core.ui.util.WindowSize
 import com.cynora.luna.core.ui.util.windowSize
 
@@ -129,8 +134,10 @@ fun HomeScreen(
                 Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                     Text(
                         text = stringResource(R.string.ui_home_welcome, state.userName),
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontFamily = LunaEditorialFont,
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.3.sp,
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -173,7 +180,26 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(22.dp))
+
+            // 2027+ Hero Celestial Card: Live animated Moon Phase + Daily Ritual CTA
+            HeroCelestialCard(
+                moonPhase = state.moonPhase,
+                dailyEnergy = state.dailyEnergy,
+                onOpenDailyCard = onNavigateToDailyCard
+            )
+
+            Spacer(modifier = Modifier.height(22.dp))
+
+            // Featured Rituals Horizontal Carousel
+            FeaturedRitualsCarousel(
+                onTarot = onNavigateToTarotReading,
+                onFullReading = onNavigateToFortune,
+                onDream = onNavigateToDreamInterpreter,
+                onCompatibility = onNavigateToCompatibility
+            )
+
+            Spacer(modifier = Modifier.height(22.dp))
 
             // Cosmic Metrics (Love, Career, Energy) with Magic UI Border Beam & NumberFlow
             CosmicMetricsCard(
@@ -231,36 +257,38 @@ fun HomeScreen(
             // Divination & Quick Actions
             Text(
                 text = stringResource(R.string.ui_home_tools_title),
-                fontSize = 18.sp,
+                fontFamily = LunaEditorialFont,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.25.sp,
                 color = Color.White
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickActionCard(stringResource(R.string.ui_home_qa_tarot), "🎴", Modifier.weight(1f), onNavigateToTarotReading)
-                    QuickActionCard(stringResource(R.string.ui_home_cmdk_oracle_title), "🔮", Modifier.weight(1f), onNavigateToYesNoOracle)
+                    QuickActionCard(stringResource(R.string.ui_home_qa_tarot), MysticIconType.TAROT, Modifier.weight(1f), onNavigateToTarotReading)
+                    QuickActionCard(stringResource(R.string.ui_home_cmdk_oracle_title), MysticIconType.ORACLE, Modifier.weight(1f), onNavigateToYesNoOracle)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickActionCard(stringResource(R.string.ui_home_qa_dream), "💭", Modifier.weight(1f), onNavigateToDreamInterpreter)
-                    QuickActionCard(stringResource(R.string.ui_home_cmdk_zodiac_title), "♈", Modifier.weight(1f), onNavigateToZodiacGuide)
+                    QuickActionCard(stringResource(R.string.ui_home_qa_dream), MysticIconType.DREAM, Modifier.weight(1f), onNavigateToDreamInterpreter)
+                    QuickActionCard(stringResource(R.string.ui_home_cmdk_zodiac_title), MysticIconType.ZODIAC, Modifier.weight(1f), onNavigateToZodiacGuide)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickActionCard(stringResource(R.string.ui_home_birth_chart), "🌌", Modifier.weight(1f), onNavigateToBirthChart)
-                    QuickActionCard(stringResource(R.string.ui_home_daily_card), "🎯", Modifier.weight(1f), onNavigateToDailyCard)
+                    QuickActionCard(stringResource(R.string.ui_home_birth_chart), MysticIconType.BIRTH_CHART, Modifier.weight(1f), onNavigateToBirthChart)
+                    QuickActionCard(stringResource(R.string.ui_home_daily_card), MysticIconType.DAILY_CARD, Modifier.weight(1f), onNavigateToDailyCard)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickActionCard(stringResource(R.string.ui_home_qa_compat), "💑", Modifier.weight(1f), onNavigateToCompatibility)
-                    QuickActionCard(stringResource(R.string.ui_home_angel_numbers), "🔢", Modifier.weight(1f), onNavigateToAngelNumbers)
+                    QuickActionCard(stringResource(R.string.ui_home_qa_compat), MysticIconType.COMPATIBILITY, Modifier.weight(1f), onNavigateToCompatibility)
+                    QuickActionCard(stringResource(R.string.ui_home_angel_numbers), MysticIconType.ANGEL_NUMBERS, Modifier.weight(1f), onNavigateToAngelNumbers)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickActionCard(stringResource(R.string.ui_home_lucky_numbers), "🍀", Modifier.weight(1f), onNavigateToLuckyNumbers)
-                    QuickActionCard(stringResource(R.string.ui_home_qa_affirm), "💫", Modifier.weight(1f), onNavigateToAffirmations)
+                    QuickActionCard(stringResource(R.string.ui_home_lucky_numbers), MysticIconType.LUCKY, Modifier.weight(1f), onNavigateToLuckyNumbers)
+                    QuickActionCard(stringResource(R.string.ui_home_qa_affirm), MysticIconType.AFFIRMATION, Modifier.weight(1f), onNavigateToAffirmations)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickActionCard(stringResource(R.string.ui_home_qa_full), "☕", Modifier.weight(1f), onNavigateToFortune)
+                    QuickActionCard(stringResource(R.string.ui_home_qa_full), MysticIconType.COFFEE, Modifier.weight(1f), onNavigateToFortune)
                 }
             }
 
@@ -583,18 +611,206 @@ private fun CalendarInfoRow(icon: String, label: String, value: String) {
 }
 
 @Composable
+private fun HeroCelestialCard(
+    moonPhase: String,
+    dailyEnergy: String,
+    onOpenDailyCard: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .borderBeam(durationMillis = 4200, beamColor = LunaColors.Gold, cornerRadius = 24.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .clickable(onClick = onOpenDailyCard),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        border = LunaColors.GlassBorder,
+        shape = RoundedCornerShape(24.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF1F183B).copy(alpha = 0.88f),
+                            Color(0xFF120F24).copy(alpha = 0.92f)
+                        )
+                    )
+                )
+                .padding(18.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                CelestialMoonPhase(size = 86.dp)
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = moonPhase,
+                        fontFamily = LunaEditorialFont,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = LunaColors.Gold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = dailyEnergy,
+                        fontSize = 13.sp,
+                        color = Color.White.copy(alpha = 0.80f),
+                        lineHeight = 19.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(LunaColors.GoldLight, LunaColors.Gold)
+                                )
+                            )
+                            .padding(horizontal = 14.dp, vertical = 7.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.ui_home_daily_card),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF120F1D),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeaturedRitualsCarousel(
+    onTarot: () -> Unit,
+    onFullReading: () -> Unit,
+    onDream: () -> Unit,
+    onCompatibility: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        RitualSpotlightTile(
+            title = stringResource(R.string.ui_home_qa_tarot),
+            subtitle = stringResource(R.string.ui_home_cmdk_tarot_sub),
+            iconType = MysticIconType.TAROT,
+            accent = LunaColors.Gold,
+            onClick = onTarot
+        )
+        RitualSpotlightTile(
+            title = stringResource(R.string.ui_home_qa_full),
+            subtitle = stringResource(R.string.ui_home_cmdk_full_sub),
+            iconType = MysticIconType.COFFEE,
+            accent = LunaColors.MysticPurple,
+            onClick = onFullReading
+        )
+        RitualSpotlightTile(
+            title = stringResource(R.string.ui_home_qa_dream),
+            subtitle = stringResource(R.string.ui_home_cmdk_dream_sub),
+            iconType = MysticIconType.DREAM,
+            accent = LunaColors.Moonlight,
+            onClick = onDream
+        )
+        RitualSpotlightTile(
+            title = stringResource(R.string.ui_home_qa_compat),
+            subtitle = stringResource(R.string.ui_home_cmdk_compat_sub),
+            iconType = MysticIconType.COMPATIBILITY,
+            accent = LunaColors.RoseAccent,
+            onClick = onCompatibility
+        )
+    }
+}
+
+@Composable
+private fun RitualSpotlightTile(
+    title: String,
+    subtitle: String,
+    iconType: MysticIconType,
+    accent: Color,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .width(156.dp)
+            .defaultMinSize(minHeight = 132.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .clickable(onClick = onClick),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        border = LunaColors.GlassBorder,
+        shape = RoundedCornerShape(20.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            accent.copy(alpha = 0.16f),
+                            LunaColors.SurfaceDark.copy(alpha = 0.85f)
+                        )
+                    )
+                )
+                .padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center
+            ) {
+                MysticIcon(type = iconType, size = 22.dp, tint = accent)
+            }
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = title,
+                fontFamily = LunaEditorialFont,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                fontSize = 11.sp,
+                color = Color.White.copy(alpha = 0.62f),
+                lineHeight = 15.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
 private fun QuickActionCard(
     title: String,
-    icon: String,
+    iconType: MysticIconType,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     Card(
         modifier = modifier
             .defaultMinSize(minHeight = 76.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = LunaColors.GlassFill),
         border = LunaColors.GlassBorder
     ) {
@@ -609,10 +825,10 @@ private fun QuickActionCard(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.05f)),
+                    .background(LunaColors.Gold.copy(alpha = 0.10f)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = icon, fontSize = 22.sp)
+                MysticIcon(type = iconType, size = 22.dp, tint = LunaColors.Gold)
             }
             Spacer(modifier = Modifier.width(10.dp))
             Text(

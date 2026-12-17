@@ -13,4 +13,5 @@
     <string name="ui_onb_ready_title">Du bist bereit!</string>
     <string name="ui_onb_ready_body">Entdecke die persönlichen Botschaften der Sterne für dich</string>
     <string name="ui_onb_start">Entdecken beginnen</string>
+    <string name="ui_onb_name_hint">Dein Name (optional)</string>
 </resources>

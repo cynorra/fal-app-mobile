@@ -13,4 +13,5 @@
     <string name="ui_onb_ready_title">¡Estás listo/a!</string>
     <string name="ui_onb_ready_body">Descubre los mensajes personalizados de las estrellas para ti</string>
     <string name="ui_onb_start">Empezar a explorar</string>
+    <string name="ui_onb_name_hint">Tu nombre (opcional)</string>
 </resources>

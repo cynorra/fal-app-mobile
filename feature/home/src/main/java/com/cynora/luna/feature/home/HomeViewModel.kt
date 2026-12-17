@@ -66,10 +66,17 @@ class HomeViewModel @Inject constructor(
 
         viewModelScope.launch {
             dataStore.getBigThree().collect { (sun, moon, rising) ->
-                val sunSign = ZodiacSign.fromDisplayName(sun)
-                val moonSign = ZodiacSign.fromDisplayName(moon)
-                val risingSign = ZodiacSign.fromDisplayName(rising)
-                val bigThreeText = "${sunSign.symbol} $sun • ${moonSign.symbol} $moon • ${risingSign.symbol} $rising"
+                val sunSign = ZodiacSign.entries.find { it.name.equals(sun, ignoreCase = true) }
+                    ?: ZodiacSign.fromDisplayName(sun)
+                val bigThreeText = if (moon != null && rising != null) {
+                    val moonSign = ZodiacSign.entries.find { it.name.equals(moon, ignoreCase = true) }
+                        ?: ZodiacSign.fromDisplayName(moon)
+                    val risingSign = ZodiacSign.entries.find { it.name.equals(rising, ignoreCase = true) }
+                        ?: ZodiacSign.fromDisplayName(rising)
+                    "${sunSign.symbol} ${sunSign.displayName} • ${moonSign.symbol} ${moonSign.displayName} • ${risingSign.symbol} ${risingSign.displayName}"
+                } else {
+                    "${sunSign.symbol} ${sunSign.displayName}"
+                }
                 _state.update { it.copy(bigThree = bigThreeText) }
             }
         }

@@ -98,7 +98,7 @@ import timber.log.Timber
 
 // The language picker is hidden until the UI strings are translated; switching languages
 // currently changes nothing visible because most screens still use English text.
-private const val LANGUAGE_SWITCHER_ENABLED = false
+private const val LANGUAGE_SWITCHER_ENABLED = true
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable

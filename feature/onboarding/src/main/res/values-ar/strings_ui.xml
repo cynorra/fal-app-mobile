@@ -13,4 +13,5 @@
     <string name="ui_onb_ready_title">أنت جاهز!</string>
     <string name="ui_onb_ready_body">اكتشف رسائل النجوم المخصصة لك</string>
     <string name="ui_onb_start">ابدأ الاستكشاف</string>
+    <string name="ui_onb_name_hint">اسمك (اختياري)</string>
 </resources>

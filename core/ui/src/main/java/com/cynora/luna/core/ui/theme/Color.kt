@@ -7,17 +7,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 object LunaColors {
-    val DeepBlack = Color(0xFF0A0A0A)
-    val SurfaceDark = Color(0xFF1E1E1E)
-    val SurfaceVariant = Color(0xFF2C2C2C)
-    val Gold = Color(0xFFD4AF37)
-    val GoldLight = Color(0xFFFFD700)
-    val MysticPurple = Color(0xFF9D76C1)
-    val TextPrimary = Color(0xFFE0E0E0)
-    val TextSecondary = Color(0xFFB0B0B0)
-    val Error = Color(0xFFCF6679)
-    val Success = Color(0xFF4CAF50)
-    val Warning = Color(0xFFFFC107)
+    val DeepBlack = Color(0xFF07060D)
+    val SurfaceDark = Color(0xFF12101F)
+    val SurfaceVariant = Color(0xFF1D1A30)
+    val Gold = Color(0xFFE5C675)
+    val GoldLight = Color(0xFFF6E2A1)
+    val MysticPurple = Color(0xFFA78BFA)
+    val Moonlight = Color(0xFFC7D2FE)
+    val RoseAccent = Color(0xFFF472B6)
+    val TextPrimary = Color(0xFFF5F3FF)
+    val TextSecondary = Color(0xFFA8A3BE)
+    val Error = Color(0xFFFB7185)
+    val Success = Color(0xFF34D399)
+    val Warning = Color(0xFFFBBF24)
 
     // Eski kodlardaki kısa isimler için alias
     val Surface: Color get() = SurfaceDark
@@ -26,15 +28,16 @@ object LunaColors {
     val Text: Color get() = TextPrimary
     val TextSec: Color get() = TextSecondary
 
-    // Glass surfaces: translucent wash and gradient hairline used by every card
-    val GlassFill = Color.White.copy(alpha = 0.085f)
+    // 2027+ frosted obsidian glass surfaces with specular top-left highlight
+    val GlassFill = Color(0xFF171429).copy(alpha = 0.68f)
     val GlassBorder: BorderStroke = BorderStroke(
-        width = 1.dp,
+        width = 0.85.dp,
         brush = Brush.linearGradient(
             listOf(
-                Color.White.copy(alpha = 0.22f),
-                Gold.copy(alpha = 0.30f),
-                Color.White.copy(alpha = 0.05f)
+                Color.White.copy(alpha = 0.24f),
+                Gold.copy(alpha = 0.34f),
+                MysticPurple.copy(alpha = 0.16f),
+                Color.White.copy(alpha = 0.04f)
             )
         )
     )

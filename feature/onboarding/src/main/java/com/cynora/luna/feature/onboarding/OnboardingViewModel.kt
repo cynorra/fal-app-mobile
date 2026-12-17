@@ -15,11 +15,13 @@ import javax.inject.Inject
 
 @Immutable
 data class OnboardingState(
+    val userName: String = "",
     val selectedZodiac: ZodiacSign? = null,
     val isComplete: Boolean = false
 )
 
 sealed interface OnboardingIntent {
+    data class SetUserName(val name: String) : OnboardingIntent
     data class SelectZodiac(val zodiac: ZodiacSign) : OnboardingIntent
     data class SetNotificationsEnabled(val enabled: Boolean) : OnboardingIntent
     data object CompleteOnboarding : OnboardingIntent
@@ -35,6 +37,15 @@ class OnboardingViewModel @Inject constructor(
 
     fun onIntent(intent: OnboardingIntent) {
         when (intent) {
+            is OnboardingIntent.SetUserName -> {
+                val cleaned = intent.name.take(24)
+                _state.update { it.copy(userName = cleaned) }
+                if (cleaned.isNotBlank()) {
+                    viewModelScope.launch {
+                        dataStore.saveUserName(cleaned.trim())
+                    }
+                }
+            }
             is OnboardingIntent.SelectZodiac -> {
                 _state.update { it.copy(selectedZodiac = intent.zodiac) }
                 viewModelScope.launch {

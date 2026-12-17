@@ -32,8 +32,11 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,19 +56,25 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cynora.luna.core.data.model.ZodiacSign
 import com.cynora.luna.core.ui.modern.CascadeText
+import com.cynora.luna.core.ui.modern.CelestialMoonPhase
 import com.cynora.luna.core.ui.modern.DotMatrixLoader
 import com.cynora.luna.core.ui.modern.GlassCard
 import com.cynora.luna.core.ui.modern.KineticReveal
 import com.cynora.luna.core.ui.modern.LunaPrimaryButton
+import com.cynora.luna.core.ui.modern.MysticIcon
+import com.cynora.luna.core.ui.modern.MysticIconType
 import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberPermissionState
 
 private val PageTitleStyle = TextStyle(
-    fontSize = 30.sp,
-    fontWeight = FontWeight.Bold,
+    fontFamily = LunaEditorialFont,
+    fontSize = 31.sp,
+    fontWeight = FontWeight.SemiBold,
     color = Color.White,
-    textAlign = TextAlign.Center
+    textAlign = TextAlign.Center,
+    letterSpacing = 0.4.sp
 )
 
 private val PageBodyStyle = TextStyle(
@@ -121,6 +130,8 @@ fun OnboardingScreen(
                 when (page) {
                     0 -> WelcomePage(onNext = { currentPage = 1 })
                     1 -> ZodiacPage(
+                        userName = state.userName,
+                        onNameChanged = { viewModel.onIntent(OnboardingIntent.SetUserName(it)) },
                         selectedZodiac = state.selectedZodiac,
                         onZodiacSelected = { viewModel.onIntent(OnboardingIntent.SelectZodiac(it)) },
                         onNext = { currentPage = 2 }
@@ -221,6 +232,8 @@ private fun WelcomePage(onNext: () -> Unit) {
 
 @Composable
 private fun ZodiacPage(
+    userName: String,
+    onNameChanged: (String) -> Unit,
     selectedZodiac: ZodiacSign?,
     onZodiacSelected: (ZodiacSign) -> Unit,
     onNext: () -> Unit
@@ -228,16 +241,42 @@ private fun ZodiacPage(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 20.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         CascadeText(text = stringResource(R.string.ui_onb_sign_title), style = PageTitleStyle.copy(fontSize = 26.sp))
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.ui_onb_sign_body),
-            style = PageBodyStyle.copy(fontSize = 15.sp)
+            style = PageBodyStyle.copy(fontSize = 14.sp)
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedTextField(
+            value = userName,
+            onValueChange = onNameChanged,
+            singleLine = true,
+            placeholder = {
+                Text(
+                    text = stringResource(R.string.ui_onb_name_hint),
+                    color = Color.White.copy(alpha = 0.45f),
+                    fontSize = 14.sp
+                )
+            },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = LunaColors.GlassFill,
+                unfocusedContainerColor = LunaColors.GlassFill,
+                focusedBorderColor = LunaColors.Gold,
+                unfocusedBorderColor = Color.White.copy(alpha = 0.16f),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                cursorColor = LunaColors.Gold
+            )
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
 
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 74.dp),
@@ -290,7 +329,7 @@ private fun ZodiacTile(zodiac: ZodiacSign, isSelected: Boolean, onClick: () -> U
 @Composable
 private fun PermissionPage(onAllow: () -> Unit, onSkip: () -> Unit) {
     PageScaffold {
-        Text(text = "🔔", fontSize = 72.sp)
+        MysticIcon(type = MysticIconType.BELL, size = 72.dp, tint = LunaColors.Gold)
         Spacer(modifier = Modifier.height(24.dp))
         CascadeText(text = stringResource(R.string.ui_onb_notif_title), style = PageTitleStyle)
         Spacer(modifier = Modifier.height(14.dp))
@@ -311,7 +350,7 @@ private fun PermissionPage(onAllow: () -> Unit, onSkip: () -> Unit) {
 @Composable
 private fun FinalPage(onFinish: () -> Unit) {
     PageScaffold {
-        Text(text = "🌟", fontSize = 72.sp)
+        CelestialMoonPhase(size = 112.dp, illumination = 0.85f)
         Spacer(modifier = Modifier.height(24.dp))
         CascadeText(text = stringResource(R.string.ui_onb_ready_title), style = PageTitleStyle)
         Spacer(modifier = Modifier.height(14.dp))
