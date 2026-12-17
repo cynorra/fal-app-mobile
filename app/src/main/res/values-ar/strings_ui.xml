@@ -27,4 +27,22 @@
     <string name="ui_app_ch_calendar_desc">أطوار القمر</string>
     <string name="ui_app_ch_special">أحداث خاصة</string>
     <string name="ui_app_ch_special_desc">أحداث كونية</string>
+    <string name="ui_app_evening_1_title">🌙 قبل أن ينتهي اليوم</string>
+    <string name="ui_app_evening_1_body">بطاقتك لهذا اليوم لا تزال بانتظارك. خذ دقيقة هادئة هذا المساء لقراءة رسالتها.</string>
+    <string name="ui_app_evening_2_title">✨ لحظة كونية مسائية</string>
+    <string name="ui_app_evening_2_body">اختتم يومك بقراءة اليوم وضع نية هادئة ليوم غد.</string>
+    <string name="ui_app_evening_3_title">🔮 رسالة هادئة لهذه الليلة</string>
+    <string name="ui_app_evening_3_body">لم تسحب بطاقة اليوم بعد. افتح لونا واكتشف ما تقوله النجوم.</string>
+    <string name="ui_app_hourly_1_title">✨ نبض كوني</string>
+    <string name="ui_app_hourly_1_body">خذ ثلاثة أنفاس عميقة وحدد نية واضحة لهذه الساعة.</string>
+    <string name="ui_app_hourly_2_title">🔮 تناغم الساعة</string>
+    <string name="ui_app_hourly_2_body">ثق بتوقيت حياتك؛ ما كُتب لك سيجد طريقه إليك.</string>
+    <string name="ui_app_hourly_3_title">💫 إرشاد النجوم</string>
+    <string name="ui_app_hourly_3_body">اترك ما لا يمكنك التحكم فيه ووازن طاقتك بالامتنان.</string>
+    <string name="ui_app_hourly_4_title">🍀 نافذة طاقة محظوظة</string>
+    <string name="ui_app_hourly_4_body">طاقتك مرتفعة الآن؛ وقت مناسب لخطوات مهمة وحديث مثمر.</string>
+    <string name="ui_app_hourly_5_title">🌙 تحوّل قمري</string>
+    <string name="ui_app_hourly_5_body">راقب أفكارك بلطف دون حكم؛ الوضوح يتكشّف تدريجياً.</string>
+    <string name="ui_app_hourly_6_title">🪐 تدفق كوكبي</string>
+    <string name="ui_app_hourly_6_body">إيقاع الكواكب اليوم يفتح المجال لتركيز هادئ وفرص غير متوقعة.</string>
 </resources>

@@ -27,4 +27,22 @@
     <string name="ui_app_ch_calendar_desc">Mondphasen</string>
     <string name="ui_app_ch_special">Besondere Ereignisse</string>
     <string name="ui_app_ch_special_desc">Kosmische Ereignisse</string>
+    <string name="ui_app_evening_1_title">🌙 Bevor der Tag endet</string>
+    <string name="ui_app_evening_1_body">Deine heutige Karte wartet noch auf dich. Nimm dir heute Abend eine ruhige Minute.</string>
+    <string name="ui_app_evening_2_title">✨ Kosmischer Abendgruß</string>
+    <string name="ui_app_evening_2_body">Lass den Tag mit deiner heutigen Deutung ausklingen und setze eine ruhige Intention für morgen.</string>
+    <string name="ui_app_evening_3_title">🔮 Eine Botschaft für heute Abend</string>
+    <string name="ui_app_evening_3_body">Du hast deine Tageskarte noch nicht gezogen. Öffne Luna und entdecke die Botschaft der Sterne.</string>
+    <string name="ui_app_hourly_1_title">✨ Kosmischer Impuls</string>
+    <string name="ui_app_hourly_1_body">Atme dreimal tief durch und setze eine klare Intention für diese Stunde.</string>
+    <string name="ui_app_hourly_2_title">🔮 Stündliche Ausrichtung</string>
+    <string name="ui_app_hourly_2_body">Vertraue dem Timing deines Lebens. Was für dich bestimmt ist, findet seinen Weg.</string>
+    <string name="ui_app_hourly_3_title">💫 Sternenführung</string>
+    <string name="ui_app_hourly_3_body">Lass los, was du nicht kontrollieren kannst, und erde deine Energie in Dankbarkeit.</string>
+    <string name="ui_app_hourly_4_title">🍀 Glückliches Energiefenster</string>
+    <string name="ui_app_hourly_4_body">Deine Energie ist jetzt besonders hoch. Ein guter Moment für wichtige Schritte.</string>
+    <string name="ui_app_hourly_5_title">🌙 Mondenergie</string>
+    <string name="ui_app_hourly_5_body">Beobachte deine Gedanken ohne Urteil; Klarheit entfaltet sich.</string>
+    <string name="ui_app_hourly_6_title">🪐 Planetenfluss</string>
+    <string name="ui_app_hourly_6_body">Der heutige Planetenrhythmus öffnet Raum für ruhigen Fokus und unerwartetes Glück.</string>
 </resources>

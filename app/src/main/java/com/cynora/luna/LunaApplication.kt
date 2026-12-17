@@ -80,6 +80,7 @@ class LunaApplication : Application(), Configuration.Provider {
         }
 
         WorkScheduler.scheduleDailyFortune(this, 8, 30)
+        WorkScheduler.scheduleEveningFortune(this, 19, 30)
         WorkScheduler.scheduleHourlyCosmic(this)
     }
 

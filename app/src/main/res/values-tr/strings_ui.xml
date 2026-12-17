@@ -27,4 +27,22 @@
     <string name="ui_app_ch_calendar_desc">Ay evreleri</string>
     <string name="ui_app_ch_special">Özel Olaylar</string>
     <string name="ui_app_ch_special_desc">Kozmik olaylar</string>
+    <string name="ui_app_evening_1_title">🌙 Gün bitmeden</string>
+    <string name="ui_app_evening_1_body">Bugünün kartı hâlâ seni bekliyor. Mesajını görmek için bu akşam kendine sakin bir dakika ayır.</string>
+    <string name="ui_app_evening_2_title">✨ Akşam kozmik mesajın</string>
+    <string name="ui_app_evening_2_body">Günün yorgunluğunu bugünkü okumanla bırak ve yarın için güzel bir niyet tut.</string>
+    <string name="ui_app_evening_3_title">🔮 Bu gece için küçük bir işaret</string>
+    <string name="ui_app_evening_3_body">Bugünün kartını henüz açmadın. Luna\'yı aç ve yıldızların sana ne fısıldadığına bak.</string>
+    <string name="ui_app_hourly_1_title">✨ Kozmik Nabız</string>
+    <string name="ui_app_hourly_1_body">Üç derin nefes al ve bu saat için kendine tek cümlelik net bir niyet belirle.</string>
+    <string name="ui_app_hourly_2_title">🔮 Saatlik Hizalanma</string>
+    <string name="ui_app_hourly_2_body">Hayatının zamanlamasına güven; senin için olan mutlaka sana ulaşacaktır.</string>
+    <string name="ui_app_hourly_3_title">💫 Yıldız Rehberliği</string>
+    <string name="ui_app_hourly_3_body">Kontrol edemediklerini serbest bırak, enerjini şükranla dengele.</string>
+    <string name="ui_app_hourly_4_title">🍀 Şanslı Enerji Penceresi</string>
+    <string name="ui_app_hourly_4_body">Enerjin şu an yükseliyor. Önemli adımlar ve güzel konuşmalar için harika bir an.</string>
+    <string name="ui_app_hourly_5_title">🌙 Ay Enerjisi</string>
+    <string name="ui_app_hourly_5_body">Düşüncelerini yargılamadan izle; aradığın netlik yavaşça ortaya çıkıyor.</string>
+    <string name="ui_app_hourly_6_title">🪐 Gezegen Akışı</string>
+    <string name="ui_app_hourly_6_body">Bugünün gökyüzü ritmi sakin odaklanma ve beklenmedik fırsatlara kapı aralıyor.</string>
 </resources>

@@ -27,4 +27,22 @@
     <string name="ui_app_ch_calendar_desc">月相</string>
     <string name="ui_app_ch_special">特別なイベント</string>
     <string name="ui_app_ch_special_desc">宇宙のイベント</string>
+    <string name="ui_app_evening_1_title">🌙 今日が終わる前に</string>
+    <string name="ui_app_evening_1_body">今日のカードがまだ待っています。今夜、静かな1分でメッセージを受け取りましょう。</string>
+    <string name="ui_app_evening_2_title">✨ 夜のコズミックチェック</string>
+    <string name="ui_app_evening_2_body">今日のリーディングで心を整え、明日への穏やかな意図を込めましょう。</string>
+    <string name="ui_app_evening_3_title">🔮 今夜のためのメッセージ</string>
+    <string name="ui_app_evening_3_body">まだ今日のカードを引いていません。Lunaを開いて星からの言葉を見てみましょう。</string>
+    <string name="ui_app_hourly_1_title">✨ コズミックパルス</string>
+    <string name="ui_app_hourly_1_body">深呼吸を3回して、この1時間の明確な意図を心に描きましょう。</string>
+    <string name="ui_app_hourly_2_title">🔮 時間のアライメント</string>
+    <string name="ui_app_hourly_2_body">人生のタイミングを信じて。あなたに必要なものは必ず届きます。</string>
+    <string name="ui_app_hourly_3_title">💫 星の導き</string>
+    <string name="ui_app_hourly_3_body">コントロールできないものを手放し、感謝の気持ちで心を整えましょう。</string>
+    <string name="ui_app_hourly_4_title">🍀 ラッキーエネルギー</string>
+    <string name="ui_app_hourly_4_body">今、エネルギーが高まっています。大切な一歩を踏み出すのに良い時間です。</string>
+    <string name="ui_app_hourly_5_title">🌙 月のシフト</string>
+    <string name="ui_app_hourly_5_body">思考をジャッジせずに見つめてみて。少しずつ視界が澄んでいきます。</string>
+    <string name="ui_app_hourly_6_title">🪐 惑星のフロー</string>
+    <string name="ui_app_hourly_6_body">今日の惑星のリズムが、穏やかな集中と思いかけない幸運をもたらします。</string>
 </resources>

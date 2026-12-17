@@ -48,7 +48,7 @@ class HourlyCosmicWorker @AssistedInject constructor(
                 return Result.success()
             }
 
-            sendHourlyPulseNotification()
+            sendHourlyPulseNotification(nowHour)
             Result.success()
         } catch (e: Exception) {
             Timber.e(e, "HourlyCosmicWorker failed")
@@ -56,8 +56,16 @@ class HourlyCosmicWorker @AssistedInject constructor(
         }
     }
 
-    private fun sendHourlyPulseNotification() {
-        val pulse = cosmicRepository.getHourlyPulse()
+    private fun sendHourlyPulseNotification(nowHour: Int) {
+        val options = listOf(
+            context.getString(R.string.ui_app_hourly_1_title) to context.getString(R.string.ui_app_hourly_1_body),
+            context.getString(R.string.ui_app_hourly_2_title) to context.getString(R.string.ui_app_hourly_2_body),
+            context.getString(R.string.ui_app_hourly_3_title) to context.getString(R.string.ui_app_hourly_3_body),
+            context.getString(R.string.ui_app_hourly_4_title) to context.getString(R.string.ui_app_hourly_4_body),
+            context.getString(R.string.ui_app_hourly_5_title) to context.getString(R.string.ui_app_hourly_5_body),
+            context.getString(R.string.ui_app_hourly_6_title) to context.getString(R.string.ui_app_hourly_6_body)
+        )
+        val (title, message) = options[nowHour % options.size]
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         val intent = Intent(context, MainActivity::class.java).apply {
@@ -72,9 +80,9 @@ class HourlyCosmicWorker @AssistedInject constructor(
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(pulse.title)
-            .setContentText(pulse.message)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(pulse.message))
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

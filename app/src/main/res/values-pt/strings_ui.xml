@@ -27,4 +27,22 @@
     <string name="ui_app_ch_calendar_desc">Fases da lua</string>
     <string name="ui_app_ch_special">Eventos especiais</string>
     <string name="ui_app_ch_special_desc">Eventos cósmicos</string>
+    <string name="ui_app_evening_1_title">🌙 Antes que o dia termine</string>
+    <string name="ui_app_evening_1_body">Sua carta de hoje ainda espera por você. Reserve um minuto tranquilo esta noite para ver a mensagem.</string>
+    <string name="ui_app_evening_2_title">✨ Pausa cósmica da noite</string>
+    <string name="ui_app_evening_2_body">Relaxe com a leitura de hoje e defina uma intenção serena para amanhã.</string>
+    <string name="ui_app_evening_3_title">🔮 Uma mensagem para hoje à noite</string>
+    <string name="ui_app_evening_3_body">Você ainda não tirou a carta do dia. Abra a Luna e veja o que as estrelas revelam.</string>
+    <string name="ui_app_hourly_1_title">✨ Pulso Cósmico</string>
+    <string name="ui_app_hourly_1_body">Respire fundo três vezes e defina uma intenção clara para esta hora.</string>
+    <string name="ui_app_hourly_2_title">🔮 Alinhamento da Hora</string>
+    <string name="ui_app_hourly_2_body">Confie no tempo da sua vida; o que é para você encontrará o caminho.</string>
+    <string name="ui_app_hourly_3_title">💫 Guia das Estrelas</string>
+    <string name="ui_app_hourly_3_body">Solte o que não pode controlar e equilibre sua energia com gratidão.</string>
+    <string name="ui_app_hourly_4_title">🍀 Janela de Sorte</string>
+    <string name="ui_app_hourly_4_body">Sua energia está elevada agora. Um ótimo momento para passos importantes.</string>
+    <string name="ui_app_hourly_5_title">🌙 Energia Lunar</string>
+    <string name="ui_app_hourly_5_body">Observe seus pensamentos sem julgamento; a clareza está se revelando.</string>
+    <string name="ui_app_hourly_6_title">🪐 Fluxo Planetário</string>
+    <string name="ui_app_hourly_6_body">O ritmo planetário de hoje abre espaço para foco tranquilo e boas surpresas.</string>
 </resources>

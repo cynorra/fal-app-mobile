@@ -27,4 +27,22 @@
     <string name="ui_app_ch_calendar_desc">Phases de la lune</string>
     <string name="ui_app_ch_special">Événements spéciaux</string>
     <string name="ui_app_ch_special_desc">Événements cosmiques</string>
+    <string name="ui_app_evening_1_title">🌙 Avant la fin de la journée</string>
+    <string name="ui_app_evening_1_body">Votre carte du jour vous attend encore. Prenez une minute calme ce soir pour découvrir son message.</string>
+    <string name="ui_app_evening_2_title">✨ Pause cosmique du soir</string>
+    <string name="ui_app_evening_2_body">Terminez la journée en douceur avec votre tirage et posez une intention sereine pour demain.</string>
+    <string name="ui_app_evening_3_title">🔮 Un message pour ce soir</string>
+    <string name="ui_app_evening_3_body">Vous n\'avez pas encore tiré votre carte du jour. Ouvrez Luna pour lire le message des étoiles.</string>
+    <string name="ui_app_hourly_1_title">✨ Impulsion Cosmique</string>
+    <string name="ui_app_hourly_1_body">Prenez trois respirations profondes et fixez une intention claire pour cette heure.</string>
+    <string name="ui_app_hourly_2_title">🔮 Alignement Horaire</string>
+    <string name="ui_app_hourly_2_body">Faites confiance au rythme de votre vie ; ce qui vous est destiné viendra à vous.</string>
+    <string name="ui_app_hourly_3_title">💫 Guidance Stellaire</string>
+    <string name="ui_app_hourly_3_body">Lâchez prise sur ce que vous ne contrôlez pas et ancrez votre énergie dans la gratitude.</string>
+    <string name="ui_app_hourly_4_title">🍀 Fenêtre d\'Énergie Chanceuse</string>
+    <string name="ui_app_hourly_4_body">Votre énergie est particulièrement forte en ce moment. Idéal pour avancer sereinement.</string>
+    <string name="ui_app_hourly_5_title">🌙 Énergie Lunaire</string>
+    <string name="ui_app_hourly_5_body">Observez vos pensées sans jugement ; la clarté se révèle peu à peu.</string>
+    <string name="ui_app_hourly_6_title">🪐 Flux Planétaire</string>
+    <string name="ui_app_hourly_6_body">Le rythme planétaire du jour favorise la concentration calme et les belles surprises.</string>
 </resources>
