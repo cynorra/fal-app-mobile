@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 愛と絆</string>
     <string name="ui_fortune_zg_career">💼 仕事と野心</string>
     <string name="ui_fortune_zg_compatible">💑 最も相性の良い星座：</string>
+    <string name="ui_fortune_coffee_photo_title">カップ写真スキャン（任意）</string>
+    <string name="ui_fortune_coffee_photo_sub">コーヒーカップの写真をアップロードしてビジュアル占い</string>
+    <string name="ui_fortune_coffee_photo_ready">準備完了 — 下のボタンでスキャンを開始</string>
+    <string name="ui_fortune_dr_tell_title">夢を伝える</string>
+    <string name="ui_fortune_dr_tell_hint">夢の中で見たことを書いてください...</string>
+    <string name="ui_fortune_dr_analyze">夢を占う</string>
+    <string name="ui_fortune_dr_analysis_title">あなたの夢診断</string>
+    <string name="ui_fortune_dr_ai_fallback">この夢は内面の変化と静かな感情の整理を映しています。目覚めたときの印象を大切にしてください。</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">夢で最も心に残った象徴をひとつ書き留め、今日の気づきに目を向けてみましょう。</string>
 </resources>

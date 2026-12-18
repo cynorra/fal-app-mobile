@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 Aşk ve Bağlar</string>
     <string name="ui_fortune_zg_career">💼 Kariyer ve Hırs</string>
     <string name="ui_fortune_zg_compatible">💑 En Uyumlu Burçlar:</string>
+    <string name="ui_fortune_coffee_photo_title">Fincan Fotoğrafı Tara (İsteğe Bağlı)</string>
+    <string name="ui_fortune_coffee_photo_sub">Görsel fal ritüeli için fincanının fotoğrafını yükle</string>
+    <string name="ui_fortune_coffee_photo_ready">Fincan hazır — taramak için Falıma Bak\'a dokun</string>
+    <string name="ui_fortune_dr_tell_title">Rüyanı Anlat</string>
+    <string name="ui_fortune_dr_tell_hint">Rüyanda neler gördüğünü kısaca yaz...</string>
+    <string name="ui_fortune_dr_analyze">Rüyamı Yorumla</string>
+    <string name="ui_fortune_dr_analysis_title">Kişisel Rüya Yorumun</string>
+    <string name="ui_fortune_dr_ai_fallback">Rüyan içsel bir dönüşüm ve derin bir duygusal arınma sürecine işaret ediyor. Uyandığında hissettiğin en baskın duygu, hayatında değişmeye hazır olan alanı gösteriyor.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">Bu rüyadan aklında kalan en net imgeyi not al ve gün içinde karşına çıkan eşzamanlılıklara dikkat et.</string>
 </resources>

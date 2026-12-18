@@ -7,7 +7,27 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -423,3 +443,119 @@ fun NatalChartWheel(
         drawCircle(LunaColors.MysticPurple, 4.5.dp.toPx(), risingMarker)
     }
 }
+
+/**
+ * Interactive 7-card fanned tarot deck. Tapping any card lifts it out of the fan
+ * and invokes [onCardPicked] with the chosen card index.
+ */
+@Composable
+fun TarotFanDeck(
+    onCardPicked: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    var selectedIdx by remember { mutableIntStateOf(-1) }
+    val cardCount = 7
+    val centerIdx = (cardCount - 1) / 2f
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(176.dp),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        for (i in 0 until cardCount) {
+            val delta = i - centerIdx
+            val isPicked = selectedIdx == i
+            val lift by animateDpAsState(
+                targetValue = if (isPicked) (-26).dp else (kotlin.math.abs(delta) * 5).dp,
+                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+                label = "cardLift_$i"
+            )
+            val rot by animateFloatAsState(
+                targetValue = if (isPicked) 0f else delta * 9.5f,
+                animationSpec = spring(dampingRatio = 0.7f, stiffness = 300f),
+                label = "cardRot_$i"
+            )
+            val xShift = (delta * 30).dp
+
+            Box(
+                modifier = Modifier
+                    .offset(x = xShift, y = lift)
+                    .width(74.dp)
+                    .height(122.dp)
+                    .graphicsLayer {
+                        rotationZ = rot
+                        shadowElevation = if (isPicked) 18f else 6f
+                    }
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color(0xFF231942), Color(0xFF0E0A1F))
+                        )
+                    )
+                    .border(
+                        width = if (isPicked) 1.6.dp else 1.dp,
+                        brush = Brush.linearGradient(
+                            listOf(
+                                LunaColors.Gold.copy(alpha = if (isPicked) 0.95f else 0.55f),
+                                LunaColors.MysticPurple.copy(alpha = 0.45f),
+                                LunaColors.Gold.copy(alpha = 0.35f)
+                            )
+                        ),
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                    .clickable(enabled = enabled) {
+                        selectedIdx = i
+                        onCardPicked(i)
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val pad = 6.dp.toPx()
+                    drawRoundRect(
+                        color = LunaColors.Gold.copy(alpha = 0.25f),
+                        topLeft = Offset(pad, pad),
+                        size = Size(size.width - pad * 2, size.height - pad * 2),
+                        cornerRadius = CornerRadius(7.dp.toPx()),
+                        style = Stroke(0.8.dp.toPx())
+                    )
+                    drawFourPointStar(Offset(size.width / 2f, size.height / 2f), 11.dp.toPx(), LunaColors.Gold.copy(alpha = 0.75f))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Metallic holographic gold/violet shimmer sweep overlay for revealed 3D tarot & daily cards.
+ */
+@Composable
+fun FoilCardOverlay(
+    modifier: Modifier = Modifier
+) {
+    val transition = rememberInfiniteTransition(label = "foilShimmer")
+    val shift by transition.animateFloat(
+        initialValue = -0.6f,
+        targetValue = 1.6f,
+        animationSpec = infiniteRepeatable(tween(3600, easing = LinearEasing)),
+        label = "foilShift"
+    )
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val startX = size.width * shift
+        drawRect(
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    Color.Transparent,
+                    LunaColors.Gold.copy(alpha = 0.14f),
+                    Color.White.copy(alpha = 0.18f),
+                    LunaColors.MysticPurple.copy(alpha = 0.12f),
+                    Color.Transparent
+                ),
+                start = Offset(startX, 0f),
+                end = Offset(startX + size.width * 0.45f, size.height)
+            )
+        )
+    }
+}
+

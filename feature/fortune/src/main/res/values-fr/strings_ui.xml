@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 Amour et liens</string>
     <string name="ui_fortune_zg_career">💼 Carrière et ambition</string>
     <string name="ui_fortune_zg_compatible">💑 Signes les plus compatibles :</string>
+    <string name="ui_fortune_coffee_photo_title">Scanner la tasse (Facultatif)</string>
+    <string name="ui_fortune_coffee_photo_sub">Importez une photo de votre tasse pour le scan visuel</string>
+    <string name="ui_fortune_coffee_photo_ready">Photo prête — appuyez ci-dessous pour scanner</string>
+    <string name="ui_fortune_dr_tell_title">Racontez votre rêve</string>
+    <string name="ui_fortune_dr_tell_hint">Décrivez ce que vous avez vu dans votre rêve...</string>
+    <string name="ui_fortune_dr_analyze">Interpréter mon rêve</string>
+    <string name="ui_fortune_dr_analysis_title">Votre lecture de rêve</string>
+    <string name="ui_fortune_dr_ai_fallback">Votre rêve reflète une transition intérieure et un apaisement émotionnel. Observez le sentiment dominant au réveil.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">Notez le symbole le plus marquant de ce rêve et restez attentif aux signes aujourd\'hui.</string>
 </resources>

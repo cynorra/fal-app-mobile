@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 الحب والروابط</string>
     <string name="ui_fortune_zg_career">💼 المهنة والطموح</string>
     <string name="ui_fortune_zg_compatible">💑 الأبراج الأكثر توافقاً:</string>
+    <string name="ui_fortune_coffee_photo_title">مسح صورة الفنجان (اختياري)</string>
+    <string name="ui_fortune_coffee_photo_sub">ارفع صورة لفنجان قهوتك لمسح رمزي مرئي</string>
+    <string name="ui_fortune_coffee_photo_ready">الصورة جاهزة — اضغط بالأسفل للمسح</string>
+    <string name="ui_fortune_dr_tell_title">احكِ حلمك</string>
+    <string name="ui_fortune_dr_tell_hint">صف ما رأيته في حلمك باختصار...</string>
+    <string name="ui_fortune_dr_analyze">فسّر حلمي</string>
+    <string name="ui_fortune_dr_analysis_title">تفسير حلمك الشخصي</string>
+    <string name="ui_fortune_dr_ai_fallback">يعكس حلمك تحولاً داخلياً ومعالجة عاطفية هادئة. انتبه للشعور الأقوى الذي استيقظت به اليوم.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">دوّن أوضح رمز من هذا الحلم ولاحظ الإشارات المشابهة خلال يومك.</string>
 </resources>

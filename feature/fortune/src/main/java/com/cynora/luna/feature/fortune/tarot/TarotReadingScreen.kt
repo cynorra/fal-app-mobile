@@ -67,9 +67,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cynora.luna.core.data.model.DrawnTarotCard
 import com.cynora.luna.core.ui.ads.rememberRewardedAdManager
+import com.cynora.luna.core.ui.modern.FoilCardOverlay
 import com.cynora.luna.core.ui.modern.ShimmerGlowButton
+import com.cynora.luna.core.ui.modern.TarotFanDeck
 import com.cynora.luna.core.ui.modern.borderBeam
 import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 import com.cynora.luna.core.utils.rememberHapticFeedback
 import com.cynora.luna.core.utils.ShareUtils
 
@@ -196,6 +199,15 @@ fun TarotReadingScreen(
                 }
             }
         } else {
+            // Interactive fanned tarot deck: users can pick directly from the fan or tap shuffle below
+            TarotFanDeck(
+                enabled = !state.isShuffling,
+                onCardPicked = {
+                    haptic.buttonClick()
+                    viewModel.drawCards()
+                }
+            )
+            Spacer(modifier = Modifier.height(16.dp))
             ShimmerGlowButton(
                 onClick = {
                     haptic.buttonClick()
@@ -322,15 +334,21 @@ private fun TarotCard3DView(drawn: DrawnTarotCard) {
                 contentAlignment = Alignment.Center
             ) {
                 if (rotation <= 90f) {
+                    FoilCardOverlay()
                     // Front Face
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
                         Text(text = drawn.card.icon, fontSize = 48.sp)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = "${drawn.card.romanNumeral} • ${drawn.card.name}",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = LunaColors.Gold
+                            fontFamily = LunaEditorialFont,
+                            fontSize = 19.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = LunaColors.Gold,
+                            textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(

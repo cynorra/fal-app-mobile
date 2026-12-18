@@ -58,4 +58,6 @@
     <string name="ui_profile_clear_data_confirm">Effacer</string>
     <string name="ui_profile_data_cleared">Données locales effacées.</string>
     <string name="ui_profile_ad_privacy">Options de confidentialité des annonces</string>
+    <string name="ui_profile_journal_title">Journal Cosmique</string>
+    <string name="ui_profile_journal_empty">Vos lectures passées et notes de rêves apparaîtront ici.</string>
 </resources>

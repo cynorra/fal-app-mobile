@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 Liebe &amp; Bindungen</string>
     <string name="ui_fortune_zg_career">💼 Karriere &amp; Ehrgeiz</string>
     <string name="ui_fortune_zg_compatible">💑 Am besten passende Zeichen:</string>
+    <string name="ui_fortune_coffee_photo_title">Tassenfoto scannen (Optional)</string>
+    <string name="ui_fortune_coffee_photo_sub">Lade ein Foto deiner Kaffeetasse für den Scan hoch</string>
+    <string name="ui_fortune_coffee_photo_ready">Foto bereit — tippe unten zum Scannen</string>
+    <string name="ui_fortune_dr_tell_title">Erzähle deinen Traum</string>
+    <string name="ui_fortune_dr_tell_hint">Beschreibe, was du im Traum gesehen hast...</string>
+    <string name="ui_fortune_dr_analyze">Meinen Traum deuten</string>
+    <string name="ui_fortune_dr_analysis_title">Deine Traumdeutung</string>
+    <string name="ui_fortune_dr_ai_fallback">Dein Traum spiegelt einen inneren Wandel und tiefe emotionale Verarbeitung wider. Achte auf das stärkste Gefühl beim Aufwachen.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">Notiere dir das klarste Bild aus diesem Traum und achte heute auf kleine Zeichen.</string>
 </resources>

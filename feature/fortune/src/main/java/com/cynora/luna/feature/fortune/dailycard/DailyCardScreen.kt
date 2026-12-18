@@ -53,7 +53,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.cynora.luna.core.ui.modern.FoilCardOverlay
+import com.cynora.luna.core.ui.modern.MysticIcon
+import com.cynora.luna.core.ui.modern.MysticIconType
 import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -129,12 +133,17 @@ fun DailyCardScreen(
                     shape = RoundedCornerShape(16.dp)
                 ) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("✨", fontSize = 64.sp)
+                        FoilCardOverlay()
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            MysticIcon(type = MysticIconType.DAILY_CARD, size = 64.dp, tint = LunaColors.Gold)
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
                                 stringResource(R.string.ui_fortune_dc_tap),
-                                fontSize = 18.sp,
+                                fontFamily = LunaEditorialFont,
+                                fontSize = 19.sp,
                                 color = LunaColors.Gold,
                                 textAlign = TextAlign.Center,
                                 fontWeight = FontWeight.Medium
@@ -161,21 +170,31 @@ fun DailyCardScreen(
         border = LunaColors.GlassBorder,
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxSize().padding(20.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(card.emoji, fontSize = 72.sp)
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(card.name, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = LunaColors.Gold)
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                card.keywords.joinToString(" • "),
-                                fontSize = 11.sp,
-                                color = Color.White.copy(alpha = 0.7f),
-                                textAlign = TextAlign.Center
-                            )
+                        Box(modifier = Modifier.fillMaxSize()) {
+                            FoilCardOverlay()
+                            Column(
+                                modifier = Modifier.fillMaxSize().padding(20.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                Text(card.emoji, fontSize = 68.sp)
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Text(
+                                    card.name,
+                                    fontFamily = LunaEditorialFont,
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = LunaColors.Gold,
+                                    textAlign = TextAlign.Center
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    card.keywords.joinToString(" • "),
+                                    fontSize = 11.sp,
+                                    color = Color.White.copy(alpha = 0.75f),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
                         }
                     }
                     

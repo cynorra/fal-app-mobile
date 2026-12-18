@@ -58,4 +58,6 @@
     <string name="ui_profile_clear_data_confirm">消去</string>
     <string name="ui_profile_data_cleared">ローカルデータを消去しました。</string>
     <string name="ui_profile_ad_privacy">広告のプライバシー設定</string>
+    <string name="ui_profile_journal_title">コズミックジャーナル</string>
+    <string name="ui_profile_journal_empty">過去の占いや夢の記録がここに表示されます。</string>
 </resources>

@@ -58,4 +58,6 @@
     <string name="ui_profile_clear_data_confirm">Limpar</string>
     <string name="ui_profile_data_cleared">Dados locais limpos.</string>
     <string name="ui_profile_ad_privacy">Opções de privacidade de anúncios</string>
+    <string name="ui_profile_journal_title">Diário Cósmico</string>
+    <string name="ui_profile_journal_empty">Suas leituras anteriores e notas de sonhos aparecerão aqui.</string>
 </resources>

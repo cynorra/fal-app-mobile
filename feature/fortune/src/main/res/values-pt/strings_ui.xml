@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 Amor e laços</string>
     <string name="ui_fortune_zg_career">💼 Carreira e ambição</string>
     <string name="ui_fortune_zg_compatible">💑 Signos mais compatíveis:</string>
+    <string name="ui_fortune_coffee_photo_title">Escanear foto da xícara (Opcional)</string>
+    <string name="ui_fortune_coffee_photo_sub">Envie uma foto da sua xícara de café para o ritual visual</string>
+    <string name="ui_fortune_coffee_photo_ready">Foto pronta — toque abaixo para escanear</string>
+    <string name="ui_fortune_dr_tell_title">Conte seu sonho</string>
+    <string name="ui_fortune_dr_tell_hint">Descreva o que você viu no seu sonho...</string>
+    <string name="ui_fortune_dr_analyze">Interpretar meu sonho</string>
+    <string name="ui_fortune_dr_analysis_title">Sua leitura de sonho</string>
+    <string name="ui_fortune_dr_ai_fallback">Seu sonho reflete uma transição interior e um processo emocional profundo. Observe o sentimento principal ao acordar.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">Anote a imagem mais marcante deste sonho e observe as sincronicidades de hoje.</string>
 </resources>

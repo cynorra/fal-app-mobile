@@ -58,4 +58,6 @@
     <string name="ui_profile_clear_data_confirm">Borrar</string>
     <string name="ui_profile_data_cleared">Datos locales borrados.</string>
     <string name="ui_profile_ad_privacy">Opciones de privacidad de anuncios</string>
+    <string name="ui_profile_journal_title">Diario Cósmico</string>
+    <string name="ui_profile_journal_empty">Tus lecturas anteriores y notas de sueños aparecerán aquí.</string>
 </resources>

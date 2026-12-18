@@ -14,6 +14,7 @@ import com.cynora.luna.core.data.model.LunaUser
 import com.cynora.luna.core.data.model.ZodiacSign
 import com.cynora.luna.core.data.repository.AuthRepository
 import com.cynora.luna.core.data.repository.ERROR_RECENT_LOGIN_REQUIRED
+import com.cynora.luna.core.database.datastore.JournalEntry
 import com.cynora.luna.core.database.datastore.UserPreferencesDataStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -48,7 +49,8 @@ data class ProfileState(
     val isAuthLoading: Boolean = false,
     val authErrorMessage: String? = null,
     val isDeletingAccount: Boolean = false,
-    val isClearingData: Boolean = false
+    val isClearingData: Boolean = false,
+    val journalEntries: List<JournalEntry> = emptyList()
 )
 
 sealed interface ProfileIntent {
@@ -178,6 +180,11 @@ class ProfileViewModel @Inject constructor(
         }
         viewModelScope.launch {
             dataStore.hasInvitePerk().collect { p -> _state.update { it.copy(invitePerk = p) } }
+        }
+        viewModelScope.launch {
+            dataStore.getJournalEntries().collect { entries ->
+                _state.update { it.copy(journalEntries = entries) }
+            }
         }
         viewModelScope.launch {
             val code = inviteRepository.getOrCreateInviteCode()

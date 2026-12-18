@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 Amor y vínculos</string>
     <string name="ui_fortune_zg_career">💼 Carrera y ambición</string>
     <string name="ui_fortune_zg_compatible">💑 Signos más compatibles:</string>
+    <string name="ui_fortune_coffee_photo_title">Escanear foto de taza (Opcional)</string>
+    <string name="ui_fortune_coffee_photo_sub">Sube una foto de tu taza de café para el escaneo visual</string>
+    <string name="ui_fortune_coffee_photo_ready">Foto lista — toca abajo para escanear</string>
+    <string name="ui_fortune_dr_tell_title">Cuenta tu sueño</string>
+    <string name="ui_fortune_dr_tell_hint">Describe lo que viste en tu sueño...</string>
+    <string name="ui_fortune_dr_analyze">Interpretar mi sueño</string>
+    <string name="ui_fortune_dr_analysis_title">Tu lectura de sueño</string>
+    <string name="ui_fortune_dr_ai_fallback">Tu sueño refleja una transición interior y un proceso emocional profundo. Presta atención a la emoción principal al despertar.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">Anota la imagen más clara de este sueño y observa qué señales aparecen hoy.</string>
 </resources>

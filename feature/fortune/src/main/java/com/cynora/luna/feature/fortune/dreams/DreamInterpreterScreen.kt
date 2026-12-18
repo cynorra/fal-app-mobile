@@ -58,7 +58,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cynora.luna.core.data.model.DreamCategory
 import com.cynora.luna.core.data.model.DreamSymbol
+import com.cynora.luna.core.ui.modern.GlassCard
+import com.cynora.luna.core.ui.modern.LunaPrimaryButton
 import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 
 @Composable
 fun DreamInterpreterScreen(
@@ -97,7 +100,65 @@ fun DreamInterpreterScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // Phase 3: Personal Dream Interpreter Card
+        val fallbackBody = stringResource(R.string.ui_fortune_dr_ai_fallback)
+        val fallbackGuidance = stringResource(R.string.ui_fortune_dr_ai_guidance_fallback)
+        val journalTitle = stringResource(R.string.ui_fortune_dr_title)
+
+        GlassCard(
+            modifier = Modifier.fillMaxWidth(),
+            accent = LunaColors.MysticPurple,
+            cornerRadius = 18.dp,
+            contentPadding = 14.dp
+        ) {
+            Text(
+                text = stringResource(R.string.ui_fortune_dr_tell_title),
+                fontFamily = LunaEditorialFont,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = LunaColors.Gold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedTextField(
+                value = state.personalDreamInput,
+                onValueChange = viewModel::onPersonalDreamChanged,
+                placeholder = {
+                    Text(
+                        stringResource(R.string.ui_fortune_dr_tell_hint),
+                        color = Color.White.copy(alpha = 0.45f),
+                        fontSize = 13.sp
+                    )
+                },
+                maxLines = 3,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.White.copy(alpha = 0.04f),
+                    unfocusedContainerColor = Color.White.copy(alpha = 0.04f),
+                    focusedBorderColor = LunaColors.Gold,
+                    unfocusedBorderColor = Color.White.copy(alpha = 0.14f),
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White
+                )
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            LunaPrimaryButton(
+                text = stringResource(R.string.ui_fortune_dr_analyze),
+                enabled = state.personalDreamInput.trim().length >= 3,
+                onClick = {
+                    viewModel.analyzePersonalDream(
+                        fallbackBody = fallbackBody,
+                        fallbackGuidance = fallbackGuidance,
+                        journalTitle = journalTitle
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Search Input
         OutlinedTextField(
@@ -194,6 +255,82 @@ fun DreamInterpreterScreen(
                 }
             }
         }
+    }
+
+    // Personal Dream Analysis Dialog (Phase 3)
+    state.personalAnalysis?.let { analysis ->
+        AlertDialog(
+            onDismissRequest = { viewModel.dismissPersonalAnalysis() },
+            containerColor = LunaColors.SurfaceDark,
+            title = {
+                Text(
+                    text = stringResource(R.string.ui_fortune_dr_analysis_title),
+                    fontFamily = LunaEditorialFont,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = LunaColors.Gold
+                )
+            },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    if (analysis.matchedSymbols.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            analysis.matchedSymbols.forEach { sym ->
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(LunaColors.Gold.copy(alpha = 0.15f))
+                                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                                ) {
+                                    Text("${sym.icon} ${sym.keyword}", fontSize = 12.sp, color = LunaColors.Gold)
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+                    Text(
+                        text = analysis.synthesisBody,
+                        fontSize = 14.sp,
+                        lineHeight = 22.sp,
+                        color = Color.White.copy(alpha = 0.9f)
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.White.copy(alpha = 0.05f))
+                            .padding(12.dp)
+                    ) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.ui_fortune_dr_guidance),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = LunaColors.Gold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = analysis.cosmicGuidance,
+                                fontSize = 13.sp,
+                                color = Color.White.copy(alpha = 0.85f),
+                                lineHeight = 18.sp
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { viewModel.dismissPersonalAnalysis() }) {
+                    Text(stringResource(R.string.ui_fortune_close), color = LunaColors.Gold, fontWeight = FontWeight.Bold)
+                }
+            }
+        )
     }
 
     // Detail Dialog

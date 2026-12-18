@@ -87,7 +87,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.cynora.luna.core.ui.ads.AdManager
+import com.cynora.luna.core.database.datastore.JournalEntry
 import com.cynora.luna.core.ui.theme.LunaColors
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
@@ -156,6 +158,7 @@ fun ProfileScreen(
     var showAboutDialog by remember { mutableStateOf(false) }
     var showClearDataDialog by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var selectedJournalEntry by remember { mutableStateOf<JournalEntry?>(null) }
     val versionName = remember {
         try {
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
@@ -237,6 +240,34 @@ fun ProfileScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showAboutDialog = false }) {
+                    Text(stringResource(R.string.ui_profile_close), color = LunaColors.Gold)
+                }
+            }
+        )
+    }
+
+    selectedJournalEntry?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { selectedJournalEntry = null },
+            containerColor = LunaColors.SurfaceDark,
+            title = {
+                Text(
+                    text = entry.title,
+                    fontFamily = LunaEditorialFont,
+                    color = LunaColors.Gold,
+                    fontWeight = FontWeight.SemiBold
+                )
+            },
+            text = {
+                Text(
+                    text = entry.body,
+                    color = Color.White.copy(alpha = 0.9f),
+                    fontSize = 14.sp,
+                    lineHeight = 22.sp
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { selectedJournalEntry = null }) {
                     Text(stringResource(R.string.ui_profile_close), color = LunaColors.Gold)
                 }
             }
@@ -480,6 +511,40 @@ fun ProfileScreen(
                                 }
                             }
                         }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Kozmik Günlük (Son Okumalar)
+            Text(
+                text = stringResource(R.string.ui_profile_journal_title),
+                fontFamily = LunaEditorialFont,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = LunaColors.Gold,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            SettingsSection {
+                if (state.journalEntries.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.ui_profile_journal_empty),
+                        fontSize = 13.sp,
+                        color = Color.White.copy(alpha = 0.6f),
+                        modifier = Modifier.padding(16.dp)
+                    )
+                } else {
+                    state.journalEntries.take(5).forEach { entry ->
+                        SettingsClickItem(
+                            icon = Icons.Default.Star,
+                            title = entry.title,
+                            subtitle = entry.body.take(72),
+                            onClick = { selectedJournalEntry = entry }
+                        )
                     }
                 }
             }

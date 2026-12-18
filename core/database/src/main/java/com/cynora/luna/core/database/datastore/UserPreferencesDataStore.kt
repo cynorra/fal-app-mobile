@@ -20,6 +20,22 @@ import javax.inject.Singleton
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "luna_preferences")
 
+data class JournalEntry(
+    val id: String = "",
+    val type: String = "",
+    val title: String = "",
+    val body: String = "",
+    val timestamp: Long = 0L
+)
+
+data class CloudProfileSnapshot(
+    val userName: String?,
+    val zodiac: String?,
+    val fortuneCount: Int,
+    val streakCount: Int,
+    val lastFortuneDate: String?
+)
+
 @Singleton
 class UserPreferencesDataStore @Inject constructor(
     @ApplicationContext private val context: Context
@@ -50,6 +66,7 @@ class UserPreferencesDataStore @Inject constructor(
         val INVITE_CLAIM_DONE_KEY = booleanPreferencesKey("invite_claim_done")
         val INVITE_PERK_KEY = booleanPreferencesKey("invite_perk")
         val COMMUNITY_TERMS_KEY = booleanPreferencesKey("community_terms_accepted")
+        val JOURNAL_ENTRIES_KEY = stringPreferencesKey("journal_entries_json")
     }
 
     // --- Community terms: must be accepted before the first post ---
@@ -100,6 +117,77 @@ class UserPreferencesDataStore @Inject constructor(
             prefs.remove(LAST_FORTUNE_DATE_KEY)
             prefs.remove(BLOCKED_USER_IDS_KEY)
             prefs.remove(HIDDEN_POST_IDS_KEY)
+            prefs.remove(JOURNAL_ENTRIES_KEY)
+        }
+    }
+
+    // --- Cosmic Journal (reading archive, max 50 entries) ---
+    fun getJournalEntries(): Flow<List<JournalEntry>> {
+        return dataStore.data.map { prefs ->
+            val json = prefs[JOURNAL_ENTRIES_KEY] ?: "[]"
+            try {
+                val type = object : TypeToken<List<JournalEntry>>() {}.type
+                gson.fromJson<List<JournalEntry>>(json, type) ?: emptyList()
+            } catch (e: Exception) {
+                emptyList()
+            }
+        }
+    }
+
+    suspend fun addJournalEntry(type: String, title: String, body: String) {
+        if (body.isBlank()) return
+        dataStore.edit { prefs ->
+            val json = prefs[JOURNAL_ENTRIES_KEY] ?: "[]"
+            val list: MutableList<JournalEntry> = try {
+                val listType = object : TypeToken<MutableList<JournalEntry>>() {}.type
+                gson.fromJson(json, listType) ?: mutableListOf()
+            } catch (e: Exception) {
+                mutableListOf()
+            }
+            list.add(
+                0,
+                JournalEntry(
+                    id = java.util.UUID.randomUUID().toString(),
+                    type = type,
+                    title = title,
+                    body = body,
+                    timestamp = System.currentTimeMillis()
+                )
+            )
+            if (list.size > 50) {
+                list.subList(50, list.size).clear()
+            }
+            prefs[JOURNAL_ENTRIES_KEY] = gson.toJson(list)
+        }
+    }
+
+    // --- Cloud Profile Sync helpers ---
+    suspend fun exportProfileSnapshot(): CloudProfileSnapshot {
+        val prefs = dataStore.data.first()
+        return CloudProfileSnapshot(
+            userName = prefs[USER_NAME_KEY],
+            zodiac = prefs[USER_ZODIAC_KEY],
+            fortuneCount = prefs[FORTUNE_COUNT_KEY] ?: 0,
+            streakCount = prefs[STREAK_COUNT_KEY] ?: 0,
+            lastFortuneDate = prefs[LAST_FORTUNE_DATE_KEY]
+        )
+    }
+
+    suspend fun restoreProfileSnapshot(snapshot: CloudProfileSnapshot) {
+        dataStore.edit { prefs ->
+            snapshot.userName?.takeIf { it.isNotBlank() }?.let { prefs[USER_NAME_KEY] = it }
+            snapshot.zodiac?.takeIf { it.isNotBlank() }?.let { prefs[USER_ZODIAC_KEY] = it }
+            val localFortunes = prefs[FORTUNE_COUNT_KEY] ?: 0
+            if (snapshot.fortuneCount > localFortunes) {
+                prefs[FORTUNE_COUNT_KEY] = snapshot.fortuneCount
+            }
+            val localStreak = prefs[STREAK_COUNT_KEY] ?: 0
+            if (snapshot.streakCount > localStreak) {
+                prefs[STREAK_COUNT_KEY] = snapshot.streakCount
+            }
+            snapshot.lastFortuneDate?.takeIf { it.isNotBlank() }?.let {
+                if (prefs[LAST_FORTUNE_DATE_KEY] == null) prefs[LAST_FORTUNE_DATE_KEY] = it
+            }
         }
     }
 

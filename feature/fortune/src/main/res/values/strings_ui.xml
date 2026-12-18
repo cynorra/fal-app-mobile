@@ -141,4 +141,13 @@
     <string name="ui_fortune_zg_love_bonds">💕 Love &amp; Bonds</string>
     <string name="ui_fortune_zg_career">💼 Career &amp; Ambition</string>
     <string name="ui_fortune_zg_compatible">💑 Most Compatible Signs:</string>
+    <string name="ui_fortune_coffee_photo_title">Cup Photo Scan (Optional)</string>
+    <string name="ui_fortune_coffee_photo_sub">Upload a photo of your coffee cup for a visual ritual scan</string>
+    <string name="ui_fortune_coffee_photo_ready">Cup photo ready — tap Read My Fortune to scan</string>
+    <string name="ui_fortune_dr_tell_title">Tell Your Dream</string>
+    <string name="ui_fortune_dr_tell_hint">Describe what you saw in your dream...</string>
+    <string name="ui_fortune_dr_analyze">Interpret My Dream</string>
+    <string name="ui_fortune_dr_analysis_title">Your Dream Reading</string>
+    <string name="ui_fortune_dr_ai_fallback">Your dream reflects an inner transition and quiet emotional processing. Pay attention to the strongest feeling you woke up with — it points to what is ready to shift in your waking life.</string>
+    <string name="ui_fortune_dr_ai_guidance_fallback">Write down one symbol from tonight\'s dream and notice where a similar theme appears today.</string>
 </resources>

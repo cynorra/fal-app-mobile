@@ -1,6 +1,7 @@
 package com.cynora.luna.core.data.repository
 
 import com.cynora.luna.core.data.model.LunaUser
+import com.cynora.luna.core.database.datastore.CloudProfileSnapshot
 import com.cynora.luna.core.database.datastore.UserPreferencesDataStore
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
@@ -56,6 +57,7 @@ class AuthRepositoryImpl @Inject constructor(
 
             // DataStore'daki kullanıcı ID'sini de Firebase UID ile güncelle (senkronizasyon için)
             dataStore.saveUserId(user.uid)
+            syncProfileWithCloud(user.uid)
 
             Timber.d("✅ Google Sign-In successful: ${user.email} (${user.uid})")
             Result.success(user)
@@ -78,8 +80,9 @@ class AuthRepositoryImpl @Inject constructor(
         return try {
             val user = auth.currentUser
             if (user != null) {
-                // Posts first, while the auth token is still valid for the Firestore rules.
+                // Posts & cloud profile first, while the auth token is still valid for the Firestore rules.
                 deleteOwnPosts(user.uid)
+                runCatching { firestore.collection("users").document(user.uid).delete().await() }
                 user.delete().await()
             }
             dataStore.clearAll()
@@ -91,6 +94,37 @@ class AuthRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             Timber.e(e, "Delete account failed")
             Result.failure(e)
+        }
+    }
+
+    private suspend fun syncProfileWithCloud(uid: String) {
+        try {
+            val docRef = firestore.collection("users").document(uid)
+            val remote = docRef.get().await()
+            if (remote.exists()) {
+                val restored = CloudProfileSnapshot(
+                    userName = remote.getString("userName"),
+                    zodiac = remote.getString("zodiac"),
+                    fortuneCount = remote.getLong("fortuneCount")?.toInt() ?: 0,
+                    streakCount = remote.getLong("streakCount")?.toInt() ?: 0,
+                    lastFortuneDate = remote.getString("lastFortuneDate")
+                )
+                dataStore.restoreProfileSnapshot(restored)
+            }
+            val merged = dataStore.exportProfileSnapshot()
+            docRef.set(
+                mapOf(
+                    "userName" to (merged.userName ?: ""),
+                    "zodiac" to (merged.zodiac ?: ""),
+                    "fortuneCount" to merged.fortuneCount,
+                    "streakCount" to merged.streakCount,
+                    "lastFortuneDate" to (merged.lastFortuneDate ?: ""),
+                    "updatedAt" to System.currentTimeMillis()
+                )
+            ).await()
+            Timber.d("Cloud profile synced for $uid")
+        } catch (e: Exception) {
+            Timber.w(e, "Cloud profile sync skipped")
         }
     }
 

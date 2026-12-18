@@ -2,12 +2,27 @@ package com.cynora.luna.feature.fortune
 
 import com.cynora.luna.feature.fortune.R
 import androidx.compose.ui.res.stringResource
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
+import com.cynora.luna.core.ui.modern.MysticIcon
+import com.cynora.luna.core.ui.modern.MysticIconType
+import com.cynora.luna.core.ui.theme.LunaEditorialFont
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -87,6 +102,12 @@ fun FortuneScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    var cupPhotoUri by remember { mutableStateOf<Uri?>(null) }
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) cupPhotoUri = uri
+    }
 
     // Deep link handling
     LaunchedEffect(initialFortuneId) {
@@ -129,7 +150,17 @@ fun FortuneScreen(
                 
         ) {
             if (state.fortune == null) {
-                FortuneSelectionContent(state, viewModel::onIntent)
+                FortuneSelectionContent(
+                    state = state,
+                    cupPhotoUri = cupPhotoUri,
+                    onPickCupPhoto = {
+                        photoPickerLauncher.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
+                    onClearCupPhoto = { cupPhotoUri = null },
+                    onIntent = viewModel::onIntent
+                )
             } else {
                 FortuneResultContent(state, viewModel::onIntent)
             }
@@ -138,11 +169,15 @@ fun FortuneScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.7f)),
+                        .background(Color.Black.copy(alpha = 0.78f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        DotMatrixLoader(loaderSize = 80.dp)
+                        if (state.selectedType == FortuneType.COFFEE && cupPhotoUri != null) {
+                            CoffeeCupScanPreview(uri = cupPhotoUri!!)
+                        } else {
+                            DotMatrixLoader(loaderSize = 80.dp)
+                        }
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             stringResource(R.string.ui_fortune_loading),
@@ -160,6 +195,9 @@ fun FortuneScreen(
 @Composable
 private fun FortuneSelectionContent(
     state: FortuneState,
+    cupPhotoUri: Uri?,
+    onPickCupPhoto: () -> Unit,
+    onClearCupPhoto: () -> Unit,
     onIntent: (FortuneIntent) -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -213,6 +251,16 @@ private fun FortuneSelectionContent(
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
+
+                // Coffee Cup Photo Upload card (Phase 3)
+                if (state.selectedType == FortuneType.COFFEE) {
+                    CoffeeCupUploadCard(
+                        photoUri = cupPhotoUri,
+                        onPickPhoto = onPickCupPhoto,
+                        onClearPhoto = onClearCupPhoto
+                    )
+                    Spacer(modifier = Modifier.height(24.dp))
+                }
 
                 FortuneSectionLabel(stringResource(R.string.ui_fortune_mood))
                 FlowRow(
@@ -496,4 +544,120 @@ private fun FortuneSectionLabel(text: String) {
         letterSpacing = 1.sp,
         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
     )
+}
+
+@Composable
+private fun CoffeeCupUploadCard(
+    photoUri: Uri?,
+    onPickPhoto: () -> Unit,
+    onClearPhoto: () -> Unit
+) {
+    GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        accent = LunaColors.Gold,
+        selected = photoUri != null,
+        cornerRadius = 20.dp,
+        contentPadding = 16.dp,
+        onClick = onPickPhoto
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            if (photoUri != null) {
+                AsyncImage(
+                    model = photoUri,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .border(1.dp, LunaColors.Gold.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(LunaColors.Gold.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    MysticIcon(type = MysticIconType.COFFEE, size = 28.dp, tint = LunaColors.Gold)
+                }
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.ui_fortune_coffee_photo_title),
+                    fontFamily = LunaEditorialFont,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = if (photoUri != null) {
+                        stringResource(R.string.ui_fortune_coffee_photo_ready)
+                    } else {
+                        stringResource(R.string.ui_fortune_coffee_photo_sub)
+                    },
+                    fontSize = 12.sp,
+                    color = Color.White.copy(alpha = 0.65f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            if (photoUri != null) {
+                androidx.compose.material3.TextButton(onClick = onClearPhoto) {
+                    Text(stringResource(R.string.ui_fortune_clear), color = LunaColors.Gold, fontSize = 12.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CoffeeCupScanPreview(uri: Uri) {
+    val transition = rememberInfiniteTransition(label = "cupScan")
+    val scanY by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1500, easing = LinearEasing), RepeatMode.Reverse),
+        label = "scanLine"
+    )
+    Box(
+        modifier = Modifier
+            .size(164.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .border(1.5.dp, LunaColors.Gold, RoundedCornerShape(24.dp))
+    ) {
+        AsyncImage(
+            model = uri,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val y = size.height * scanY
+            drawRect(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        Color.Transparent,
+                        LunaColors.Gold.copy(alpha = 0.45f),
+                        Color.Transparent
+                    ),
+                    startY = (y - 28.dp.toPx()).coerceAtLeast(0f),
+                    endY = (y + 28.dp.toPx()).coerceAtMost(size.height)
+                )
+            )
+            drawLine(
+                color = LunaColors.GoldLight,
+                start = Offset(0f, y),
+                end = Offset(size.width, y),
+                strokeWidth = 2.5.dp.toPx()
+            )
+        }
+    }
 }

@@ -99,6 +99,12 @@ service cloud.firestore {
       }
     }
 
+    // Kullanıcı profili bulut senkronizasyonu: sadece sahibi okuyup yazıp silebilir
+    match /users/{uid} {
+      allow read, write, delete: if request.auth != null
+        && request.auth.uid == uid;
+    }
+
     // Diğer her şey kapalı
     match /{document=**} {
       allow read, write: if false;

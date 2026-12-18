@@ -132,6 +132,11 @@ class FortuneViewModel @Inject constructor(
                 onSuccess = { fortune ->
                     _state.update { it.copy(isLoading = false, fortune = fortune, error = null) }
                     dataStore.incrementFortuneCount()
+                    dataStore.addJournalEntry(
+                        type = fortune.type.name,
+                        title = fortune.type.displayName,
+                        body = fortune.text
+                    )
                 },
                 onFailure = { error ->
                     _state.update { it.copy(isLoading = false, error = error.message) }
