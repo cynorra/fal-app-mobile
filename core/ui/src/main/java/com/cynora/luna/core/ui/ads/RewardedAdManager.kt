@@ -101,6 +101,21 @@ class RewardedAdManager(
     }
 
     fun isAdLoaded(): Boolean = rewardedAd != null
+
+    /** Shows the ad if there is one; otherwise says so and asks for a new one. No ad, no reward. */
+    fun showOrRetry(onReward: () -> Unit) {
+        if (isAdLoaded()) {
+            showAd { onReward() }
+            return
+        }
+        loadRetryCount = 0
+        loadAd()
+        android.widget.Toast.makeText(
+            activity,
+            com.cynora.luna.core.ui.R.string.ad_not_ready,
+            android.widget.Toast.LENGTH_SHORT
+        ).show()
+    }
     
     override fun onResume(owner: LifecycleOwner) {
         if (rewardedAd == null && loadRetryCount < maxLoadRetries) loadAd()

@@ -5,4 +5,5 @@
     <string name="ui_core_cmdk_hint">Bir komut yaz veya kozmik araçlarda ara...</string>
     <string name="ui_core_search">Ara</string>
     <string name="ui_core_close">Kapat</string>
+    <string name="ad_not_ready">Reklam henüz hazır değil, biraz sonra tekrar dene.</string>
 </resources>

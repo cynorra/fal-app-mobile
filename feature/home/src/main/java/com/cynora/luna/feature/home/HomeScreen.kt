@@ -220,13 +220,7 @@ fun HomeScreen(
                 state = state,
                 onSelectTab = { index ->
                     if (index == 2 && !state.isTomorrowUnlocked) {
-                        if (rewardedAdManager.isAdLoaded()) {
-                            rewardedAdManager.showAd {
-                                viewModel.unlockTomorrowHoroscope()
-                            }
-                        } else {
-                            viewModel.unlockTomorrowHoroscope()
-                        }
+                        rewardedAdManager.showOrRetry { viewModel.unlockTomorrowHoroscope() }
                     } else {
                         viewModel.selectHoroscopeDay(index)
                     }

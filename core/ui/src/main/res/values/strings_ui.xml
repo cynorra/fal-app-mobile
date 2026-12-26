@@ -5,4 +5,5 @@
     <string name="ui_core_cmdk_hint">Type a command or search cosmic tools...</string>
     <string name="ui_core_search">Search</string>
     <string name="ui_core_close">Close</string>
+    <string name="ad_not_ready">The ad is not ready yet, please try again shortly.</string>
 </resources>

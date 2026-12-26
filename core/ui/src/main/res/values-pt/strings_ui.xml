@@ -5,4 +5,5 @@
     <string name="ui_core_cmdk_hint">Digite um comando ou pesquise ferramentas cósmicas...</string>
     <string name="ui_core_search">Pesquisar</string>
     <string name="ui_core_close">Fechar</string>
+    <string name="ad_not_ready">O anúncio ainda não está pronto, tente novamente em instantes.</string>
 </resources>

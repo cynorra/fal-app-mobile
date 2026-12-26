@@ -183,13 +183,7 @@ fun TarotReadingScreen(
                     Spacer(modifier = Modifier.height(20.dp))
                     Button(
                         onClick = {
-                            if (rewardedAdManager.isAdLoaded()) {
-                                rewardedAdManager.showAd {
-                                    viewModel.unlockThreeCardSpread()
-                                }
-                            } else {
-                                viewModel.unlockThreeCardSpread()
-                            }
+                            rewardedAdManager.showOrRetry { viewModel.unlockThreeCardSpread() }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = LunaColors.Gold, contentColor = Color.Black),
                         shape = RoundedCornerShape(14.dp)

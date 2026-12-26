@@ -5,4 +5,5 @@
     <string name="ui_core_cmdk_hint">コマンドを入力、またはコズミックツールを検索...</string>
     <string name="ui_core_search">検索</string>
     <string name="ui_core_close">閉じる</string>
+    <string name="ad_not_ready">広告の準備ができていません。少ししてからもう一度お試しください。</string>
 </resources>

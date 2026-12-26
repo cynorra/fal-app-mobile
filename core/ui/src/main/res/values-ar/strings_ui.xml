@@ -5,4 +5,5 @@
     <string name="ui_core_cmdk_hint">اكتب أمراً أو ابحث في الأدوات الكونية...</string>
     <string name="ui_core_search">بحث</string>
     <string name="ui_core_close">إغلاق</string>
+    <string name="ad_not_ready">الإعلان ليس جاهزًا بعد، يرجى المحاولة بعد قليل.</string>
 </resources>
